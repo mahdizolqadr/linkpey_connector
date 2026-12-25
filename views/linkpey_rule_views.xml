@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <record id="linkpey_rule_view_list" model="ir.ui.view">
+        <field name="name">linkpey.rule.list</field>
+        <field name="model">linkpey.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="res_model"/>
+                <field name="auto_send"/>
+                <field name="channel_ids" widget="many2many_tags"/>
+                <field name="failed_count" string="Failed"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="linkpey_rule_view_form" model="ir.ui.view">
+        <field name="name">linkpey.rule.form</field>
+        <field name="model">linkpey.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_preview" type="object" string="Preview" invisible="not res_model"/>
+                    <button name="action_create_contextual_action" type="object" string="Add to Action menu" invisible="action_id or not id" help="Adds &quot;Send to LinkPey&quot; to the Action menu of this content type, to send by hand."/>
+                    <button name="action_remove_contextual_action" type="object" string="Remove from Action menu" invisible="not action_id"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_jobs" type="object" class="oe_stat_button" icon="fa-paper-plane">
+                            <field name="job_count" widget="statinfo" string="Sends"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. New products"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="res_model"/>
+                            <field name="auto_send"/>
+                            <field name="active" invisible="1"/>
+                            <field name="action_id" invisible="not action_id"/>
+                        </group>
+                        <group>
+                            <field name="send_images"/>
+                            <field name="max_images" invisible="not send_images"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Channels" name="channels">
+                            <field name="channel_ids" widget="many2many_checkboxes" options="{'no_create': True}"/>
+                            <p class="text-muted" invisible="channel_ids">
+                                No channel listed? Settings → LinkPey → Test connection.
+                            </p>
+                        </page>
+                        <page string="Message" name="message">
+                            <field name="template" nolabel="1" placeholder="{name} {description} {link}"/>
+                            <separator string="Placeholders"/>
+                            <field name="placeholders_help" nolabel="1" class="text-muted"/>
+                            <p class="text-muted">
+                                A line whose placeholders are all empty is left out. Too long a text is shortened (full text, then description), never the link.
+                            </p>
+                        </page>
+                        <page string="Filter" name="filter" invisible="not res_model">
+                            <field name="filter_domain" widget="domain" options="{'model': 'res_model'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="linkpey_rule_view_search" model="ir.ui.view">
+        <field name="name">linkpey.rule.search</field>
+        <field name="model">linkpey.rule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="linkpey_rule_action" model="ir.actions.act_window">
+        <field name="name">Publishing rules</field>
+        <field name="res_model">linkpey.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first publishing rule</p>
+            <p>Choose a content type (e.g. Product or Blog Post), the channels and the message once: from then on, every record of that type is sent to the channels as soon as it is published.</p>
+            <p>Not connected yet? Settings → LinkPey: paste the API token from linkpey.com (Developer section) and press Test connection.</p>
+        </field>
+    </record>
+</odoo>

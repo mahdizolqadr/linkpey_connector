@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.linkpey</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="LinkPey" name="linkpey_connector" logo="/linkpey_connector/static/description/icon.png">
+                    <block title="Getting started" name="linkpey_getting_started" invisible="linkpey_api_token">
+                        <div class="o_setting_box col-12">
+                            <div class="text-muted">
+                                <p>Publish your products and posts to your <b>Telegram, Eitaa, Bale, Rubika, Soroush, iGap and Shad</b> channels as soon as they are published:</p>
+                                <ol>
+                                    <li>Create an account on linkpey.com and connect your messenger accounts (the accounts that are admins of your channels).</li>
+                                    <li>In the LinkPey panel, <b>Developer</b> section: switch on API for those accounts and for your channels, then create your <b>API token</b> (copy it, it is shown only once).</li>
+                                    <li>Paste the token below and press <b>Test connection</b>.</li>
+                                    <li>Create a publishing rule: content type, channels and message.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </block>
+                    <block title="Connection" name="linkpey_connection">
+                        <setting string="API token" help="linkpey.com → panel → Developer section. Switch on API for your accounts and channels there too.">
+                            <field name="linkpey_api_token" password="True" placeholder="lp_..."/>
+                            <div class="mt8">
+                                <button name="action_linkpey_test" type="object" string="Test connection" icon="oi-arrow-right" class="btn-link"/>
+                            </div>
+                        </setting>
+                        <setting string="API address" help="Normally https://linkpey.com/api/public/">
+                            <field name="linkpey_api_base_url"/>
+                        </setting>
+                    </block>
+                    <block title="Publishing" name="linkpey_publishing">
+                        <setting string="Publishing rules" help="Choose once per content type (products, blog posts, ...) the channels and the message. Everything published is then sent right away.">
+                            <field name="linkpey_rule_count" readonly="1"/> rule(s)
+                            <div class="mt8">
+                                <button name="%(linkpey_connector.linkpey_rule_action)d" type="action" string="Rules" icon="oi-arrow-right" class="btn-link"/>
+                            </div>
+                        </setting>
+                        <setting string="Channels" help="Channels of your LinkPey account enabled for the API.">
+                            <field name="linkpey_channel_count" readonly="1"/> channel(s)
+                            <div class="mt8">
+                                <button name="%(linkpey_connector.linkpey_channel_action)d" type="action" string="Channels" icon="oi-arrow-right" class="btn-link"/>
+                                <button name="%(linkpey_connector.linkpey_job_action)d" type="action" string="Send log" icon="oi-arrow-right" class="btn-link"/>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="linkpey_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'linkpey_connector', 'bin_size': False}</field>
+    </record>
+</odoo>

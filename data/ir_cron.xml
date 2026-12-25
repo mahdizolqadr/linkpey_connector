@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Only a fallback: sends normally happen right after the record is saved.
+         It retries network errors and sends what is left of a bulk publish. -->
+    <record id="ir_cron_linkpey_send" model="ir.cron">
+        <field name="name">LinkPey: send pending messages</field>
+        <field name="model_id" ref="model_linkpey_job"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_process_pending()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

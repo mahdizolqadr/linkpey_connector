@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_linkpey_channel_system,linkpey.channel system,model_linkpey_channel,base.group_system,1,1,1,1
+access_linkpey_rule_system,linkpey.rule system,model_linkpey_rule,base.group_system,1,1,1,1
+access_linkpey_job_system,linkpey.job system,model_linkpey_job,base.group_system,1,1,1,1

@@ -1,0 +1,89 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#2063c9;">LinkPey — Publish to Messenger Channels</h2>
+        <h3 class="oe_slogan">Every product, blog post or event you publish on your Odoo website is sent to your
+            Telegram, Eitaa, Bale, Rubika, Soroush, iGap and Shad channels — automatically.</h3>
+        <div class="oe_span12">
+            <img class="oe_picture oe_screenshot" src="banner.png" alt="LinkPey"/>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">Set it once, forget it</h2>
+        <div class="oe_span6">
+            <ul>
+                <li><b>Publishing rules per content type</b>: shop products, blog posts, events, courses, jobs —
+                    any website content with a <i>Publish</i> button.</li>
+                <li><b>Sent right away</b>, as soon as you press <i>Publish</i>, after Odoo has saved the record
+                    and its images. No waiting for a scheduled job.</li>
+                <li><b>Message template</b> with placeholders: <code>{name}</code>, <code>{description}</code>,
+                    <code>{price}</code>, <code>{link}</code>, <code>{sku}</code>, <code>{categories}</code>,
+                    <code>{hashtags}</code> ...</li>
+                <li><b>Images</b>: the main image, or an album with the extra product images.</li>
+            </ul>
+        </div>
+        <div class="oe_span6">
+            <ul>
+                <li><b>Smart text</b>: a line whose placeholders are empty is left out; long texts are shortened
+                    to fit the caption limit, the link is always kept.</li>
+                <li><b>Sent once</b>: unpublishing and publishing again does not send twice. Imports and module
+                    data are never sent.</li>
+                <li><b>Filter</b>: e.g. only products of some categories.</li>
+                <li><b>Send by hand</b> from the Action menu, and a <b>send log</b> with retry.</li>
+                <li>Network errors are retried automatically.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">Supported messengers</h2>
+        <h3 class="oe_slogan">Telegram · Eitaa · Bale · Rubika · Soroush · iGap · Shad</h3>
+        <p class="oe_mt16" style="text-align:center;">Your channels on any of them, at the same time, with one rule.</p>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">Getting started</h2>
+        <div class="oe_span12">
+            <h4>1. On linkpey.com (once)</h4>
+            <ol>
+                <li><b>Create an account</b> on linkpey.com. Any active plan works, the free plan included.</li>
+                <li><b>Connect your messenger accounts</b>: log in with the account (phone number) that is an
+                    admin of your channels, in each messenger you want to use. Logins with a bot token cannot be
+                    used for the API.</li>
+                <li>Open the <b>Developer</b> section of the LinkPey panel:
+                    <ul>
+                        <li>switch on <b>API</b> for the messenger accounts that will send the posts;</li>
+                        <li>switch on <b>API</b> for the channels you want to publish to;</li>
+                        <li><b>create your API token</b> and copy it right away: it is shown in full only once.
+                            Lost it? Create a new one (the old one stops working).</li>
+                    </ul>
+                </li>
+            </ol>
+            <h4>2. In Odoo</h4>
+            <ol>
+                <li>Install this app (it needs the <b>Website</b> app).</li>
+                <li><i>Settings → LinkPey</i>: paste the API token and press <b>Test connection</b>.
+                    The channels you enabled are listed under <i>LinkPey → Configuration → Channels</i>.</li>
+                <li><i>LinkPey → Publishing rules → New</i>: choose the content type (e.g. <i>Product</i> or
+                    <i>Blog Post</i>), tick the channels, adjust the message, save.</li>
+                <li>Publish a product or a post on your website: a few seconds later it is in your channels.
+                    Every send and its result is in <i>LinkPey → Send log</i>.</li>
+            </ol>
+            <h4>Good to know</h4>
+            <ul>
+                <li>The limits of your LinkPey plan apply (number of posts, size of the files).</li>
+                <li>A caption is at most 1000 characters for an album and 1500 for one image; longer texts are
+                    shortened automatically, the link is kept.</li>
+                <li>No channel listed after <i>Test connection</i>? Check in the Developer section that both the
+                    account and the channel have API switched on, and that the account is an admin of the
+                    channel.</li>
+            </ul>
+        </div>
+    </div>
+</section>

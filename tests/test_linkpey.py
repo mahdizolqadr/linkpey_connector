@@ -1,0 +1,173 @@
+from unittest.mock import patch
+
+from odoo.tests import TransactionCase, tagged
+
+from ..models.linkpey_api import LinkPeyError
+
+API = "odoo.addons.linkpey_connector.models.linkpey_api.LinkPeyClient"
+
+
+@tagged("post_install", "-at_install")
+class TestLinkpey(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env["ir.config_parameter"].sudo().set_param("linkpey.api_token", "lp_test")
+        cls.channel_tg = cls.env["linkpey.channel"].create({
+            "name": "News", "key": "telegram:-1001", "platform": "telegram",
+            "platform_display_name": "Telegram", "entity_id": "-1001"})
+        cls.channel_eita = cls.env["linkpey.channel"].create({
+            "name": "Shop", "key": "eita:555", "platform": "eita",
+            "platform_display_name": "Eitaa", "entity_id": "555"})
+        # website.page: always there when "website" is installed, and it has a Publish button
+        cls.rule = cls.env["linkpey.rule"].create({
+            "name": "Pages", "res_model": "website.page",
+            "channel_ids": [(6, 0, (cls.channel_tg | cls.channel_eita).ids)],
+            "template": "{name}\n\n💰 {price}\n\n🔗 {link}", "send_images": False,
+        })
+
+    def _page(self, published=False, name="LinkPey test page"):
+        view = self.env["ir.ui.view"].create({
+            "name": name, "type": "qweb", "key": "linkpey_connector.test_%s" % self.env["ir.ui.view"].search_count([]),
+            "arch": "<t t-name='x'><div/></t>"})
+        return self.env["website.page"].create({
+            "view_id": view.id, "url": "/linkpey-test-%s" % view.id, "is_published": published,
+            "website_id": self.env["website"].search([], limit=1).id})
+
+    def _jobs(self, record):
+        return self.env["linkpey.job"].search([("res_model", "=", record._name), ("res_id", "=", record.id)])
+
+    def test_selection_lists_publishable_models(self):
+        models = dict(self.env["linkpey.rule"]._selection_res_model())
+        self.assertIn("website.page", models)
+        self.assertNotIn("res.users", models)
+
+    def test_publish_creates_jobs_once(self):
+        page = self._page()
+        self.assertFalse(self._jobs(page))
+        page.is_published = True
+        jobs = self._jobs(page)
+        self.assertEqual(len(jobs), 2)
+        self.assertEqual(set(jobs.mapped("state")), {"pending"})
+        page.is_published = False
+        page.is_published = True
+        self.assertEqual(len(self._jobs(page)), 2, "published again: no second automatic send")
+
+    def test_create_published_and_publish_button(self):
+        page = self._page(published=True)
+        self.assertEqual(len(self._jobs(page)), 2)
+        other = self._page(name="Other")
+        other.website_publish_button()
+        self.assertEqual(len(self._jobs(other)), 2)
+
+    def test_skip_install_import_and_context(self):
+        for ctx in ({"import_file": True}, {"linkpey_skip": True}, {"install_mode": True}):
+            page = self._page().with_context(**ctx)
+            page.is_published = True
+            self.assertFalse(self._jobs(page), ctx)
+
+    def test_filter_and_auto_send_off(self):
+        self.rule.filter_domain = "[('name', 'ilike', 'only this')]"
+        page = self._page()
+        page.is_published = True
+        self.assertFalse(self._jobs(page))
+        self.rule.filter_domain = "[]"
+        self.rule.auto_send = False
+        page2 = self._page(name="p2")
+        page2.is_published = True
+        self.assertFalse(self._jobs(page2))
+
+    def test_process_sends_and_logs(self):
+        page = self._page()
+        page.is_published = True
+        jobs = self._jobs(page)
+        with patch(API + ".send_to_channel", return_value={"message": "queued", "message_id": 7}) as send:
+            jobs._process()
+        self.assertEqual(send.call_count, 2)
+        platform, chat_id, message, media = send.call_args_list[0].args
+        self.assertIn(platform, ("telegram", "eita"))
+        self.assertIn("LinkPey test page", message)
+        self.assertIn("/linkpey-test-", message)
+        self.assertNotIn("💰", message, "empty price line dropped")
+        self.assertEqual(set(jobs.mapped("state")), {"sent"})
+
+    def test_transport_error_retries_then_fails(self):
+        page = self._page()
+        page.is_published = True
+        jobs = self._jobs(page)
+        with patch(API + ".send_to_channel", side_effect=LinkPeyError("down", transport=True)):
+            jobs._process()
+            self.assertEqual(set(jobs.mapped("state")), {"pending"})
+            jobs._process()
+            jobs._process()
+        self.assertEqual(set(jobs.mapped("state")), {"failed"})
+        self.assertEqual(jobs[0].attempts, 3)
+
+    def test_api_refusal_fails_at_once(self):
+        page = self._page()
+        page.is_published = True
+        jobs = self._jobs(page)
+        with patch(API + ".send_to_channel", side_effect=LinkPeyError("quota", status=400)):
+            jobs._process()
+        self.assertEqual(set(jobs.mapped("state")), {"failed"})
+        self.assertEqual(jobs[0].error, "quota")
+
+    def test_unpublished_before_send_cancelled(self):
+        page = self._page()
+        page.is_published = True
+        page.with_context(linkpey_skip=True).is_published = False
+        jobs = self._jobs(page)
+        with patch(API + ".send_to_channel") as send:
+            jobs._process()
+        send.assert_not_called()
+        self.assertEqual(set(jobs.mapped("state")), {"cancelled"})
+
+    def test_manual_send_and_contextual_action(self):
+        page = self._page(published=True)
+        self.rule.action_create_contextual_action()
+        self.assertTrue(self.rule.action_id.binding_model_id)
+        self.rule.action_send_records(page)
+        self.assertEqual(len(self._jobs(page).filtered("manual")), 2)
+        action = self.rule.action_id
+        self.rule.unlink()
+        self.assertFalse(action.exists())
+
+    def test_sync_channels(self):
+        items = [{"entity_id": "-1001", "platform": "telegram", "title": "News 2", "platform_display_name": "Telegram"},
+                 {"entity_id": "9", "platform": "eitaa", "title": "New", "platform_display_name": "Eitaa"}]
+        with patch(API + ".get_channels", return_value=items):
+            count = self.env["linkpey.channel"].sync_from_api()
+        self.assertEqual(count, 2)
+        self.assertEqual(self.channel_tg.name, "News 2")
+        self.assertFalse(self.channel_eita.active, "no longer enabled for the API: archived")
+        self.assertTrue(self.env["linkpey.channel"].search([("key", "=", "eita:9")]))
+
+
+@tagged("post_install", "-at_install")
+class TestLinkpeyPersian(TransactionCase):
+    """i18n/fa.po is loaded and its references match (field labels, code messages, views)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env["res.lang"]._activate_lang("fa_IR")
+        cls.env["ir.module.module"]._load_module_terms(["linkpey_connector"], ["fa_IR"], overwrite=True)
+
+    def test_field_label(self):
+        fields = self.env["linkpey.rule"].with_context(lang="fa_IR").fields_get(["res_model", "send_images"])
+        self.assertEqual(fields["res_model"]["string"], "نوع محتوا")
+        self.assertEqual(fields["send_images"]["string"], "ارسال تصاویر")
+
+    def test_selection(self):
+        state = self.env["linkpey.job"].with_context(lang="fa_IR").fields_get(["state"])["state"]
+        self.assertIn(("sent", "ارسال‌شده"), state["selection"])
+
+    def test_code_message(self):
+        env = self.env(context=dict(self.env.context, lang="fa_IR"))
+        self.assertEqual(env._("Send to LinkPey (%s)", "x"), "ارسال به لینک‌پی (x)")
+
+    def test_view_and_menu(self):
+        arch = self.env["linkpey.rule"].with_context(lang="fa_IR").get_view(
+            self.env.ref("linkpey_connector.linkpey_rule_view_form").id)["arch"]
+        self.assertIn("افزودن به منوی عملیات", arch)
+        self.assertEqual(self.env.ref("linkpey_connector.menu_linkpey_root").with_context(lang="fa_IR").name, "لینک‌پی")

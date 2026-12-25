@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <record id="linkpey_channel_view_list" model="ir.ui.view">
+        <field name="name">linkpey.channel.list</field>
+        <field name="model">linkpey.channel</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0">
+                <header>
+                    <button name="action_sync" type="object" string="Refresh from LinkPey" class="btn-primary" display="always"/>
+                </header>
+                <field name="platform_display_name"/>
+                <field name="name"/>
+                <field name="username"/>
+                <field name="entity_id"/>
+                <field name="member_count"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="linkpey_channel_view_search" model="ir.ui.view">
+        <field name="name">linkpey.channel.search</field>
+        <field name="model">linkpey.channel</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="username"/>
+                <filter name="archived" string="No longer enabled" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_platform" string="Messenger" context="{'group_by': 'platform_display_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="linkpey_channel_action" model="ir.actions.act_window">
+        <field name="name">Channels</field>
+        <field name="res_model">linkpey.channel</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No channel yet</p>
+            <p>Only the channels you enabled for the API on linkpey.com are listed here.</p>
+            <p>In the LinkPey panel, <b>Developer</b> section: switch on API for your messenger accounts and for your channels. Then, in Odoo, press <b>Refresh from LinkPey</b> (or Settings → LinkPey → Test connection).</p>
+        </field>
+    </record>
+</odoo>

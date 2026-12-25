@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <menuitem id="menu_linkpey_root" name="LinkPey" sequence="80" web_icon="linkpey_connector,static/description/icon.png" groups="base.group_system"/>
+    <menuitem id="menu_linkpey_rules" name="Publishing rules" parent="menu_linkpey_root" action="linkpey_rule_action" sequence="10"/>
+    <menuitem id="menu_linkpey_jobs" name="Send log" parent="menu_linkpey_root" action="linkpey_job_action" sequence="20"/>
+    <menuitem id="menu_linkpey_config" name="Configuration" parent="menu_linkpey_root" sequence="90"/>
+    <menuitem id="menu_linkpey_channels" name="Channels" parent="menu_linkpey_config" action="linkpey_channel_action" sequence="10"/>
+    <menuitem id="menu_linkpey_settings" name="Settings" parent="menu_linkpey_config" action="linkpey_settings_action" sequence="20"/>
+</odoo>

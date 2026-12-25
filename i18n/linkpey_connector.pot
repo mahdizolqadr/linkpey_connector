@@ -1,0 +1,704 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* linkpey_connector
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_rule.py:0
+#, python-format
+msgid "%(count)s message(s) are being sent to LinkPey."
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_channel.py:0
+#, python-format
+msgid "%s channel(s) enabled for the LinkPey API."
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_rule__max_images
+msgid "1 = main image only. More than 1 = album (shorter caption: 1000 characters)."
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "A line whose placeholders are all empty is left out. Too long a text is shortened (full text, then description), never the link."
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__active
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__active
+msgid "Active"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "Add to Action menu"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "Adds \"Send to LinkPey\" to the Action menu of this content type, to send by hand."
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__result
+msgid "Answer"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_job__result
+msgid "Answer of LinkPey"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "API address"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "API token"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_channel__active
+msgid "Archived: no longer enabled for the API in LinkPey (or removed)."
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__attempts
+msgid "Attempts"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields.selection,name:linkpey_connector.selection__linkpey_job__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Categories"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__name
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__channel_id
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_search
+msgid "Channel"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "channel(s)"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.actions.act_window,name:linkpey_connector.linkpey_channel_action
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__channel_ids
+#: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_channels
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Channels"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Channels of your LinkPey account enabled for the API."
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__entity_id
+msgid "Chat ID"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_rule_action
+msgid "Choose a content type (e.g. Product or Blog Post), the channels and the message once: from then on, every record of that type is sent to the channels as soon as it is published."
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_rule.py:0
+#, python-format
+msgid "Choose at least one channel in the LinkPey rule \"%s\"."
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Choose once per content type (products, blog posts, ...) the channels and the message. Everything published is then sent right away."
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_config
+msgid "Configuration"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/res_config_settings.py:0
+msgid "Connected, but no channel is enabled for the API. Enable channels in the LinkPey panel (Developer section)."
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/res_config_settings.py:0
+#, python-format
+msgid "Connected: %s channel(s) enabled for the LinkPey API."
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Connection"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__res_model
+msgid "Content type"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__action_id
+msgid "Contextual action"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_job.py:0
+#, python-format
+msgid "Could not build the message: %s"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+#, python-format
+msgid "Could not connect to LinkPey (%s)."
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Create a publishing rule: content type, channels and message."
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Create an account on linkpey.com and connect your messenger accounts (the accounts that are admins of your channels)."
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_rule_action
+msgid "Create your first publishing rule"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_list
+msgid "Date"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "e.g. New products"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__error
+msgid "Error"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_job_action
+msgid "Every message sent to LinkPey (automatically or by hand) and its result is listed here."
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields.selection,name:linkpey_connector.selection__linkpey_job__state__failed
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_search
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_list
+msgid "Failed"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__failed_count
+msgid "Failed sends"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "Filter"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Full text"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Getting started"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__images
+msgid "Images"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "In the LinkPey panel, <b>Developer</b> section: switch on API for those accounts and for your channels, then create your <b>API token</b> (copy it, it is shown only once)."
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_channel_action
+msgid "In the LinkPey panel, <b>Developer</b> section: switch on API for your messenger accounts and for your channels. Then, in Odoo, press <b>Refresh from LinkPey</b> (or Settings → LinkPey → Test connection)."
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Internal reference (products)"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__key
+msgid "Key"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Link on the website"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_root
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "LinkPey"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_api_base_url
+msgid "LinkPey API address"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_api_token
+msgid "LinkPey API token"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model,name:linkpey_connector.model_linkpey_channel
+msgid "LinkPey channel"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_channel_count
+msgid "LinkPey channels"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+msgid "LinkPey did not return JSON. Check the API address in the settings."
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_res_config_settings__linkpey_api_token
+msgid "LinkPey panel → Developer section."
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model,name:linkpey_connector.model_linkpey_rule
+msgid "LinkPey publishing rule"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+#, python-format
+msgid "LinkPey returned HTTP %s."
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_rule_count
+msgid "LinkPey rules"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model,name:linkpey_connector.model_linkpey_job
+msgid "LinkPey send"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_rule.py:0
+msgid "LinkPey sends"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+#, python-format
+msgid "LinkPey server error (HTTP %s)."
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "linkpey.com → panel → Developer section. Switch on API for your accounts and channels there too."
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "lp_..."
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__max_images
+msgid "Max. images"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_rule.py:0
+#, python-format
+msgid "Max. images must be between 1 and %s."
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__member_count
+msgid "Members"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__message
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_form
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "Message"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__template
+msgid "Message template"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__platform_display_name
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_channel_view_search
+msgid "Messenger"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__res_model
+msgid "Model"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__name
+msgid "Name"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Name / title"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "No channel listed? Settings → LinkPey → Test connection."
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_channel_action
+msgid "No channel yet"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_channel_view_search
+msgid "No longer enabled"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Normally https://linkpey.com/api/public/"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_rule_action
+msgid "Not connected yet? Settings → LinkPey: paste the API token from linkpey.com (Developer section) and press Test connection."
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_job_action
+msgid "Nothing sent yet"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__job_count
+msgid "Number of sends"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__filter_domain
+msgid "Only records matching"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_channel_action
+msgid "Only the channels you enabled for the API on linkpey.com are listed here."
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_form
+msgid "Open record"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_rule__filter_domain
+msgid "Optional filter, e.g. only some product categories."
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Paste the token below and press <b>Test connection</b>."
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields.selection,name:linkpey_connector.selection__linkpey_job__state__pending
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_search
+msgid "Pending"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__placeholders_help
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "Placeholders"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__platform
+msgid "Platform"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_channel__key
+msgid "platform:chat_id"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "Preview"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_rule.py:0
+#, python-format
+msgid "Preview for \"%(name)s\" (%(images)s image(s)):\n\n%(message)s"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Price with currency (products)"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Publish your products and posts to your <b>Telegram, Eitaa, Bale, Rubika, Soroush, iGap and Shad</b> channels as soon as they are published:"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Publishing"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.actions.act_window,name:linkpey_connector.linkpey_rule_action
+#: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_rules
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Publishing rules"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__record_name
+msgid "Record"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__res_id
+msgid "Record ID"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_channel_view_list
+msgid "Refresh from LinkPey"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "Remove from Action menu"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__rule_id
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_search
+msgid "Rule"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "rule(s)"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Rules"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_form
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_list
+msgid "Send again"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__auto_send
+msgid "Send automatically when published"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__send_images
+msgid "Send images"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.actions.act_window,name:linkpey_connector.linkpey_job_action
+#: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_jobs
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Send log"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_rule.py:0
+#, python-format
+msgid "Send to LinkPey (%s)"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__job_ids
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "Sends"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields.selection,name:linkpey_connector.selection__linkpey_job__state__sent
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_search
+msgid "Sent"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__manual
+msgid "Sent by hand"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_job__manual
+msgid "Sent from the Action menu, not automatically on publish."
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__sent_date
+msgid "Sent on"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.actions.act_window,name:linkpey_connector.linkpey_settings_action
+#: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_settings
+msgid "Settings"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Short description"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__state
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_search
+msgid "Status"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Tags"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Tags as #hashtags"
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Test connection"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+msgid "The answer of channels/ does not look like the LinkPey API."
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+msgid "The LinkPey API token is not set (Settings → LinkPey)."
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_job.py:0
+msgid "The record or the rule was deleted."
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_rule.py:0
+msgid "There is no published record of this type yet."
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_job.py:0
+msgid "This channel is no longer enabled for the LinkPey API."
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+msgid "Unexpected answer from LinkPey."
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_job.py:0
+msgid "Unpublished before it was sent."
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__username
+msgid "Username"
+msgstr ""
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Website / company name"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_rule__res_model
+msgid "Website content that has a Publish button."
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "{name} {description} {link}"
+msgstr ""

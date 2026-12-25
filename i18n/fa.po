@@ -1,0 +1,705 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* linkpey_connector
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_rule.py:0
+#, python-format
+msgid "%(count)s message(s) are being sent to LinkPey."
+msgstr "%(count)s پیام در حال ارسال به لینک‌پی است."
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_channel.py:0
+#, python-format
+msgid "%s channel(s) enabled for the LinkPey API."
+msgstr "%s کانال برای API لینک‌پی فعال است."
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_rule__max_images
+msgid "1 = main image only. More than 1 = album (shorter caption: 1000 characters)."
+msgstr "۱ = فقط تصویر اصلی. بیشتر از ۱ = آلبوم (کپشن کوتاه‌تر: ۱۰۰۰ کاراکتر)."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "A line whose placeholders are all empty is left out. Too long a text is shortened (full text, then description), never the link."
+msgstr "خطی که همه‌ی متغیرهایش خالی باشد حذف می‌شود. متن خیلی طولانی کوتاه می‌شود (اول متن کامل، بعد خلاصه)، ولی لینک هرگز."
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__active
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__active
+msgid "Active"
+msgstr "فعال"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "Add to Action menu"
+msgstr "افزودن به منوی عملیات"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "Adds \"Send to LinkPey\" to the Action menu of this content type, to send by hand."
+msgstr "گزینه‌ی «ارسال به لینک‌پی» را برای ارسال دستی به منوی عملیات این نوع محتوا اضافه می‌کند."
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__result
+msgid "Answer"
+msgstr "پاسخ"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_job__result
+msgid "Answer of LinkPey"
+msgstr "پاسخ لینک‌پی"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "API address"
+msgstr "آدرس API"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "API token"
+msgstr "توکن API"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_search
+msgid "Archived"
+msgstr "بایگانی‌شده"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_channel__active
+msgid "Archived: no longer enabled for the API in LinkPey (or removed)."
+msgstr "بایگانی‌شده: دیگر در لینک‌پی برای API فعال نیست (یا حذف شده)."
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__attempts
+msgid "Attempts"
+msgstr "تعداد تلاش"
+
+#. module: linkpey_connector
+#: model:ir.model.fields.selection,name:linkpey_connector.selection__linkpey_job__state__cancelled
+msgid "Cancelled"
+msgstr "لغوشده"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Categories"
+msgstr "دسته‌ها"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__name
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__channel_id
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_search
+msgid "Channel"
+msgstr "کانال"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "channel(s)"
+msgstr "کانال"
+
+#. module: linkpey_connector
+#: model:ir.actions.act_window,name:linkpey_connector.linkpey_channel_action
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__channel_ids
+#: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_channels
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Channels"
+msgstr "کانال‌ها"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Channels of your LinkPey account enabled for the API."
+msgstr "کانال‌های حساب لینک‌پی شما که برای API فعال هستند."
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__entity_id
+msgid "Chat ID"
+msgstr "شناسه کانال"
+
+#. module: linkpey_connector
+#: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_rule_action
+msgid "Choose a content type (e.g. Product or Blog Post), the channels and the message once: from then on, every record of that type is sent to the channels as soon as it is published."
+msgstr "یک بار نوع محتوا (مثلاً محصول یا پست وبلاگ)، کانال‌ها و متن پیام را انتخاب کنید: از آن به بعد هر رکورد از آن نوع، به محض انتشار به کانال‌ها ارسال می‌شود."
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_rule.py:0
+#, python-format
+msgid "Choose at least one channel in the LinkPey rule \"%s\"."
+msgstr "در قانون لینک‌پی «%s» حداقل یک کانال انتخاب کنید."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Choose once per content type (products, blog posts, ...) the channels and the message. Everything published is then sent right away."
+msgstr "برای هر نوع محتوا (محصولات، پست‌های وبلاگ، ...) یک بار کانال‌ها و متن پیام را انتخاب کنید. از آن به بعد هر چیزی که منتشر شود فوراً ارسال می‌شود."
+
+#. module: linkpey_connector
+#: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_config
+msgid "Configuration"
+msgstr "پیکربندی"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/res_config_settings.py:0
+msgid "Connected, but no channel is enabled for the API. Enable channels in the LinkPey panel (Developer section)."
+msgstr "اتصال برقرار است، ولی هیچ کانالی برای API فعال نیست. در پنل لینک‌پی (بخش توسعه فنی) کانال‌ها را فعال کنید."
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/res_config_settings.py:0
+#, python-format
+msgid "Connected: %s channel(s) enabled for the LinkPey API."
+msgstr "اتصال برقرار است: %s کانال برای API لینک‌پی فعال است."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Connection"
+msgstr "اتصال"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__res_model
+msgid "Content type"
+msgstr "نوع محتوا"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__action_id
+msgid "Contextual action"
+msgstr "عملیات منوی رکورد"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_job.py:0
+#, python-format
+msgid "Could not build the message: %s"
+msgstr "ساختن پیام ممکن نشد: %s"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+#, python-format
+msgid "Could not connect to LinkPey (%s)."
+msgstr "اتصال به لینک‌پی برقرار نشد (%s)."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Create a publishing rule: content type, channels and message."
+msgstr "یک قانون انتشار بسازید: نوع محتوا، کانال‌ها و متن پیام."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Create an account on linkpey.com and connect your messenger accounts (the accounts that are admins of your channels)."
+msgstr "در linkpey.com ثبت‌نام کنید و اکانت‌های پیام‌رسانتان را وصل کنید (اکانت‌هایی که ادمین کانال‌هایتان هستند)."
+
+#. module: linkpey_connector
+#: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_rule_action
+msgid "Create your first publishing rule"
+msgstr "اولین قانون انتشار را بسازید"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_list
+msgid "Date"
+msgstr "تاریخ"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "e.g. New products"
+msgstr "مثلاً محصولات جدید"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__error
+msgid "Error"
+msgstr "خطا"
+
+#. module: linkpey_connector
+#: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_job_action
+msgid "Every message sent to LinkPey (automatically or by hand) and its result is listed here."
+msgstr "هر پیامی که (خودکار یا دستی) به لینک‌پی ارسال شود، با نتیجه‌اش اینجا نمایش داده می‌شود."
+
+#. module: linkpey_connector
+#: model:ir.model.fields.selection,name:linkpey_connector.selection__linkpey_job__state__failed
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_search
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_list
+msgid "Failed"
+msgstr "ناموفق"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__failed_count
+msgid "Failed sends"
+msgstr "ارسال‌های ناموفق"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "Filter"
+msgstr "فیلتر"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Full text"
+msgstr "متن کامل"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Getting started"
+msgstr "شروع کار"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__images
+msgid "Images"
+msgstr "تصاویر"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "In the LinkPey panel, <b>Developer</b> section: switch on API for those accounts and for your channels, then create your <b>API token</b> (copy it, it is shown only once)."
+msgstr "در پنل لینک‌پی، بخش <b>توسعه فنی</b>: API را برای همان اکانت‌ها و کانال‌هایتان روشن کنید، سپس <b>توکن API</b> بسازید (کپی‌اش کنید، فقط یک بار نمایش داده می‌شود)."
+
+#. module: linkpey_connector
+#: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_channel_action
+msgid "In the LinkPey panel, <b>Developer</b> section: switch on API for your messenger accounts and for your channels. Then, in Odoo, press <b>Refresh from LinkPey</b> (or Settings → LinkPey → Test connection)."
+msgstr "در پنل لینک‌پی، بخش <b>توسعه فنی</b>: API را برای اکانت‌های پیام‌رسان و کانال‌هایتان روشن کنید. سپس در اودو <b>به‌روزرسانی از لینک‌پی</b> را بزنید (یا تنظیمات ← لینک‌پی ← تست اتصال)."
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Internal reference (products)"
+msgstr "کد محصول (محصولات)"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__key
+msgid "Key"
+msgstr "کلید"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Link on the website"
+msgstr "لینک در وب‌سایت"
+
+#. module: linkpey_connector
+#: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_root
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "LinkPey"
+msgstr "لینک‌پی"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_api_base_url
+msgid "LinkPey API address"
+msgstr "آدرس API لینک‌پی"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_api_token
+msgid "LinkPey API token"
+msgstr "توکن API لینک‌پی"
+
+#. module: linkpey_connector
+#: model:ir.model,name:linkpey_connector.model_linkpey_channel
+msgid "LinkPey channel"
+msgstr "کانال لینک‌پی"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_channel_count
+msgid "LinkPey channels"
+msgstr "کانال‌های لینک‌پی"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+msgid "LinkPey did not return JSON. Check the API address in the settings."
+msgstr "پاسخ لینک‌پی JSON نبود. آدرس API را در تنظیمات بررسی کنید."
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_res_config_settings__linkpey_api_token
+msgid "LinkPey panel → Developer section."
+msgstr "پنل لینک‌پی ← بخش توسعه فنی."
+
+#. module: linkpey_connector
+#: model:ir.model,name:linkpey_connector.model_linkpey_rule
+msgid "LinkPey publishing rule"
+msgstr "قانون انتشار لینک‌پی"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+#, python-format
+msgid "LinkPey returned HTTP %s."
+msgstr "لینک‌پی پاسخ HTTP %s برگرداند."
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_rule_count
+msgid "LinkPey rules"
+msgstr "قوانین لینک‌پی"
+
+#. module: linkpey_connector
+#: model:ir.model,name:linkpey_connector.model_linkpey_job
+msgid "LinkPey send"
+msgstr "ارسال لینک‌پی"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_rule.py:0
+msgid "LinkPey sends"
+msgstr "ارسال‌های لینک‌پی"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+#, python-format
+msgid "LinkPey server error (HTTP %s)."
+msgstr "خطای سرور لینک‌پی (HTTP %s)."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "linkpey.com → panel → Developer section. Switch on API for your accounts and channels there too."
+msgstr "linkpey.com ← پنل ← بخش توسعه فنی. API اکانت‌ها و کانال‌هایتان را هم همان‌جا روشن کنید."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "lp_..."
+msgstr "lp_..."
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__max_images
+msgid "Max. images"
+msgstr "حداکثر تصویر"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_rule.py:0
+#, python-format
+msgid "Max. images must be between 1 and %s."
+msgstr "حداکثر تصویر باید بین ۱ و %s باشد."
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__member_count
+msgid "Members"
+msgstr "اعضا"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__message
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_form
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "Message"
+msgstr "پیام"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__template
+msgid "Message template"
+msgstr "قالب پیام"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__platform_display_name
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_channel_view_search
+msgid "Messenger"
+msgstr "پیام‌رسان"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__res_model
+msgid "Model"
+msgstr "مدل"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__name
+msgid "Name"
+msgstr "نام"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Name / title"
+msgstr "نام / عنوان"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "No channel listed? Settings → LinkPey → Test connection."
+msgstr "کانالی نمی‌بینید؟ تنظیمات ← لینک‌پی ← تست اتصال."
+
+#. module: linkpey_connector
+#: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_channel_action
+msgid "No channel yet"
+msgstr "هنوز کانالی نیست"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_channel_view_search
+msgid "No longer enabled"
+msgstr "دیگر فعال نیست"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Normally https://linkpey.com/api/public/"
+msgstr "معمولاً https://linkpey.com/api/public/"
+
+#. module: linkpey_connector
+#: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_rule_action
+msgid "Not connected yet? Settings → LinkPey: paste the API token from linkpey.com (Developer section) and press Test connection."
+msgstr "هنوز وصل نشده‌اید؟ تنظیمات ← لینک‌پی: توکن API را از linkpey.com (بخش توسعه فنی) وارد کنید و تست اتصال را بزنید."
+
+#. module: linkpey_connector
+#: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_job_action
+msgid "Nothing sent yet"
+msgstr "هنوز چیزی ارسال نشده"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__job_count
+msgid "Number of sends"
+msgstr "تعداد ارسال‌ها"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__filter_domain
+msgid "Only records matching"
+msgstr "فقط رکوردهای منطبق با"
+
+#. module: linkpey_connector
+#: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_channel_action
+msgid "Only the channels you enabled for the API on linkpey.com are listed here."
+msgstr "فقط کانال‌هایی که در linkpey.com برای API فعال کرده‌اید اینجا نمایش داده می‌شوند."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_form
+msgid "Open record"
+msgstr "باز کردن رکورد"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_rule__filter_domain
+msgid "Optional filter, e.g. only some product categories."
+msgstr "فیلتر اختیاری، مثلاً فقط بعضی دسته‌های محصول."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Paste the token below and press <b>Test connection</b>."
+msgstr "توکن را در کادر پایین وارد کنید و <b>تست اتصال</b> را بزنید."
+
+#. module: linkpey_connector
+#: model:ir.model.fields.selection,name:linkpey_connector.selection__linkpey_job__state__pending
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_search
+msgid "Pending"
+msgstr "در انتظار"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__placeholders_help
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "Placeholders"
+msgstr "متغیرها"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__platform
+msgid "Platform"
+msgstr "پلتفرم"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_channel__key
+msgid "platform:chat_id"
+msgstr "platform:chat_id"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "Preview"
+msgstr "پیش‌نمایش"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_rule.py:0
+#, python-format
+msgid "Preview for \"%(name)s\" (%(images)s image(s)):\n\n%(message)s"
+msgstr "پیش‌نمایش «%(name)s» (%(images)s تصویر):\n\n%(message)s"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Price with currency (products)"
+msgstr "قیمت با واحد پول (محصولات)"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Publish your products and posts to your <b>Telegram, Eitaa, Bale, Rubika, Soroush, iGap and Shad</b> channels as soon as they are published:"
+msgstr "محصولات و مطالبتان به محض انتشار در کانال‌های <b>تلگرام، ایتا، بله، روبیکا، سروش، آی‌گپ و شاد</b> شما منتشر می‌شوند:"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Publishing"
+msgstr "انتشار"
+
+#. module: linkpey_connector
+#: model:ir.actions.act_window,name:linkpey_connector.linkpey_rule_action
+#: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_rules
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Publishing rules"
+msgstr "قوانین انتشار"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__record_name
+msgid "Record"
+msgstr "رکورد"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__res_id
+msgid "Record ID"
+msgstr "شناسه رکورد"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_channel_view_list
+msgid "Refresh from LinkPey"
+msgstr "به‌روزرسانی از لینک‌پی"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "Remove from Action menu"
+msgstr "حذف از منوی عملیات"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__rule_id
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_search
+msgid "Rule"
+msgstr "قانون"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "rule(s)"
+msgstr "قانون"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Rules"
+msgstr "قوانین"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_form
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_list
+msgid "Send again"
+msgstr "ارسال دوباره"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__auto_send
+msgid "Send automatically when published"
+msgstr "ارسال خودکار هنگام انتشار"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__send_images
+msgid "Send images"
+msgstr "ارسال تصاویر"
+
+#. module: linkpey_connector
+#: model:ir.actions.act_window,name:linkpey_connector.linkpey_job_action
+#: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_jobs
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Send log"
+msgstr "گزارش ارسال‌ها"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_rule.py:0
+#, python-format
+msgid "Send to LinkPey (%s)"
+msgstr "ارسال به لینک‌پی (%s)"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__job_ids
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "Sends"
+msgstr "ارسال‌ها"
+
+#. module: linkpey_connector
+#: model:ir.model.fields.selection,name:linkpey_connector.selection__linkpey_job__state__sent
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_search
+msgid "Sent"
+msgstr "ارسال‌شده"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__manual
+msgid "Sent by hand"
+msgstr "ارسال دستی"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_job__manual
+msgid "Sent from the Action menu, not automatically on publish."
+msgstr "از منوی عملیات ارسال شده، نه خودکار هنگام انتشار."
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__sent_date
+msgid "Sent on"
+msgstr "زمان ارسال"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__sequence
+msgid "Sequence"
+msgstr "ترتیب"
+
+#. module: linkpey_connector
+#: model:ir.actions.act_window,name:linkpey_connector.linkpey_settings_action
+#: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_settings
+msgid "Settings"
+msgstr "تنظیمات"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Short description"
+msgstr "خلاصه"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__state
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_search
+msgid "Status"
+msgstr "وضعیت"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Tags"
+msgstr "برچسب‌ها"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Tags as #hashtags"
+msgstr "برچسب‌ها به‌صورت #هشتگ"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Test connection"
+msgstr "تست اتصال"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+msgid "The answer of channels/ does not look like the LinkPey API."
+msgstr "پاسخ channels/ شبیه API لینک‌پی نیست."
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+msgid "The LinkPey API token is not set (Settings → LinkPey)."
+msgstr "توکن API لینک‌پی تنظیم نشده است (تنظیمات ← لینک‌پی)."
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_job.py:0
+msgid "The record or the rule was deleted."
+msgstr "رکورد یا قانون حذف شده است."
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_rule.py:0
+msgid "There is no published record of this type yet."
+msgstr "هنوز هیچ رکورد منتشرشده‌ای از این نوع وجود ندارد."
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_job.py:0
+msgid "This channel is no longer enabled for the LinkPey API."
+msgstr "این کانال دیگر برای API لینک‌پی فعال نیست."
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+msgid "Unexpected answer from LinkPey."
+msgstr "پاسخ غیرمنتظره از لینک‌پی."
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/models/linkpey_job.py:0
+msgid "Unpublished before it was sent."
+msgstr "پیش از ارسال، از حالت انتشار خارج شد."
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__username
+msgid "Username"
+msgstr "نام کاربری"
+
+#. module: linkpey_connector
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Website / company name"
+msgstr "نام وب‌سایت / شرکت"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_rule__res_model
+msgid "Website content that has a Publish button."
+msgstr "محتوای وب‌سایت که دکمه‌ی انتشار دارد."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "{name} {description} {link}"
+msgstr "{name} {description} {link}"
