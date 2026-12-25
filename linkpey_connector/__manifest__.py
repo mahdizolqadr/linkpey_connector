@@ -8,9 +8,9 @@ Publishes website content to messenger channels through LinkPey (https://linkpey
 This app requires an external service: a LinkPey account and its API token.
 Data sent to linkpey.com, only for the records that match the rules you create: the message
 text built from your template, the images of the record and the ID of the channel. Nothing is
-sent before you enter an API token and create a publishing rule.
+sent before you enter an API token and switch on a content type.
 """,
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Website",
     "author": "LinkPey",
     "website": "https://linkpey.com",

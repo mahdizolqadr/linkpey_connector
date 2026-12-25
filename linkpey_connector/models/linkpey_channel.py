@@ -23,10 +23,13 @@ class LinkpeyChannel(models.Model):
     active = fields.Boolean("Active", default=True,
                             help="Archived: no longer enabled for the API in LinkPey (or removed).")
 
-    @api.depends("name", "platform_display_name", "platform")
+    @api.depends("name", "platform_display_name", "platform", "username")
     def _compute_display_name(self):
         for channel in self:
-            channel.display_name = "%s — %s" % (channel.platform_display_name or channel.platform, channel.name)
+            name = "%s — %s" % (channel.platform_display_name or channel.platform, channel.name)
+            if channel.username:
+                name += " (@%s)" % channel.username.lstrip("@")
+            channel.display_name = name
 
     @api.model
     def sync_from_api(self, client=None):

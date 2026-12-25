@@ -21,9 +21,11 @@ the [LinkPey](https://linkpey.com) public API, as soon as it is published.
 **In Odoo**
 
 1. Install the module (it needs the Website app).
-2. Settings → LinkPey: paste the API token, press *Test connection*.
-3. LinkPey → Publishing rules → New: content type (Product, Blog Post, …), channels, message template.
+2. Settings → LinkPey: paste the API token and press *Save*; your channels are listed.
+3. Same page: switch on blog posts / products / events, tick the channels, adjust the message, *Save*.
 4. Publish: the record is in your channels a few seconds later. LinkPey → Send log shows every send.
+
+Other content types and filters: LinkPey → Advanced → Publishing rules.
 
 ## How it works
 

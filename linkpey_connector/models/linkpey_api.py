@@ -6,7 +6,7 @@ import requests
 _logger = logging.getLogger(__name__)
 
 DEFAULT_API_BASE = "https://linkpey.com/api/public/"
-USER_AGENT = "LinkPey-Odoo/19.0.1.0.0"
+USER_AGENT = "LinkPey-Odoo/19.0.1.1.0"
 PLATFORM_ALIASES = {"eitaa": "eita", "eit": "eita"}
 
 

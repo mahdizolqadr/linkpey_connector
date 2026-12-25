@@ -6,6 +6,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 16:52+0000\n"
+"PO-Revision-Date: 2026-12-25 16:52+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "Language: fa\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -15,26 +19,34 @@ msgstr ""
 #. module: linkpey_connector
 #. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_rule.py:0
-#, python-format
 msgid "%(count)s message(s) are being sent to LinkPey."
 msgstr "%(count)s پیام در حال ارسال به لینک‌پی است."
 
 #. module: linkpey_connector
 #. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_channel.py:0
-#, python-format
 msgid "%s channel(s) enabled for the LinkPey API."
 msgstr "%s کانال برای API لینک‌پی فعال است."
 
 #. module: linkpey_connector
 #: model:ir.model.fields,help:linkpey_connector.field_linkpey_rule__max_images
-msgid "1 = main image only. More than 1 = album (shorter caption: 1000 characters)."
+msgid ""
+"1 = main image only. More than 1 = album (shorter caption: 1000 characters)."
 msgstr "۱ = فقط تصویر اصلی. بیشتر از ۱ = آلبوم (کپشن کوتاه‌تر: ۱۰۰۰ کاراکتر)."
 
 #. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
-msgid "A line whose placeholders are all empty is left out. Too long a text is shortened (full text, then description), never the link."
-msgstr "خطی که همه‌ی متغیرهایش خالی باشد حذف می‌شود. متن خیلی طولانی کوتاه می‌شود (اول متن کامل، بعد خلاصه)، ولی لینک هرگز."
+msgid ""
+"A line whose placeholders are all empty is left out. Too long a text is "
+"shortened (full text, then description), never the link."
+msgstr ""
+"خطی که همه‌ی متغیرهایش خالی باشد حذف می‌شود. متن خیلی طولانی کوتاه می‌شود "
+"(اول متن کامل، بعد خلاصه)، ولی لینک هرگز."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "API token"
+msgstr "توکن API"
 
 #. module: linkpey_connector
 #: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__active
@@ -49,8 +61,22 @@ msgstr "افزودن به منوی عملیات"
 
 #. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
-msgid "Adds \"Send to LinkPey\" to the Action menu of this content type, to send by hand."
-msgstr "گزینه‌ی «ارسال به لینک‌پی» را برای ارسال دستی به منوی عملیات این نوع محتوا اضافه می‌کند."
+msgid ""
+"Adds \"Send to LinkPey\" to the Action menu of this content type, to send by"
+" hand."
+msgstr ""
+"گزینه‌ی «ارسال به لینک‌پی» را برای ارسال دستی به منوی عملیات این نوع محتوا "
+"اضافه می‌کند."
+
+#. module: linkpey_connector
+#: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_config
+msgid "Advanced"
+msgstr "پیشرفته"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Advanced rules (other content, filters)"
+msgstr "قانون‌های پیشرفته (محتوای دیگر، فیلتر)"
 
 #. module: linkpey_connector
 #: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__result
@@ -61,16 +87,6 @@ msgstr "پاسخ"
 #: model:ir.model.fields,help:linkpey_connector.field_linkpey_job__result
 msgid "Answer of LinkPey"
 msgstr "پاسخ لینک‌پی"
-
-#. module: linkpey_connector
-#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "API address"
-msgstr "آدرس API"
-
-#. module: linkpey_connector
-#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "API token"
-msgstr "توکن API"
 
 #. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
@@ -89,15 +105,14 @@ msgid "Attempts"
 msgstr "تعداد تلاش"
 
 #. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Blog posts"
+msgstr "پست‌های وبلاگ"
+
+#. module: linkpey_connector
 #: model:ir.model.fields.selection,name:linkpey_connector.selection__linkpey_job__state__cancelled
 msgid "Cancelled"
 msgstr "لغوشده"
-
-#. module: linkpey_connector
-#. odoo-python
-#: code:addons/linkpey_connector/tools/template.py:0
-msgid "Categories"
-msgstr "دسته‌ها"
 
 #. module: linkpey_connector
 #: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__name
@@ -107,23 +122,27 @@ msgid "Channel"
 msgstr "کانال"
 
 #. module: linkpey_connector
-#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "channel(s)"
-msgstr "کانال"
-
-#. module: linkpey_connector
 #: model:ir.actions.act_window,name:linkpey_connector.linkpey_channel_action
 #: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__channel_ids
 #: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_channels
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
-#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
 msgid "Channels"
 msgstr "کانال‌ها"
 
 #. module: linkpey_connector
-#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "Channels of your LinkPey account enabled for the API."
-msgstr "کانال‌های حساب لینک‌پی شما که برای API فعال هستند."
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_blog_channel_ids
+msgid "Channels of the blog posts"
+msgstr "کانال‌های پست‌های وبلاگ"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_event_channel_ids
+msgid "Channels of the events"
+msgstr "کانال‌های رویدادها"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_product_channel_ids
+msgid "Channels of the products"
+msgstr "کانال‌های محصولات"
 
 #. module: linkpey_connector
 #: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__entity_id
@@ -132,36 +151,39 @@ msgstr "شناسه کانال"
 
 #. module: linkpey_connector
 #: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_rule_action
-msgid "Choose a content type (e.g. Product or Blog Post), the channels and the message once: from then on, every record of that type is sent to the channels as soon as it is published."
-msgstr "یک بار نوع محتوا (مثلاً محصول یا پست وبلاگ)، کانال‌ها و متن پیام را انتخاب کنید: از آن به بعد هر رکورد از آن نوع، به محض انتشار به کانال‌ها ارسال می‌شود."
+msgid ""
+"Choose a content type (e.g. Product or Blog Post), the channels and the "
+"message once: from then on, every record of that type is sent to the "
+"channels as soon as it is published."
+msgstr ""
+"یک بار نوع محتوا (مثلاً محصول یا پست وبلاگ)، کانال‌ها و متن پیام را انتخاب "
+"کنید: از آن به بعد هر رکورد از آن نوع، به محض انتشار به کانال‌ها ارسال "
+"می‌شود."
 
 #. module: linkpey_connector
 #. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_rule.py:0
-#, python-format
 msgid "Choose at least one channel in the LinkPey rule \"%s\"."
 msgstr "در قانون لینک‌پی «%s» حداقل یک کانال انتخاب کنید."
 
 #. module: linkpey_connector
-#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "Choose once per content type (products, blog posts, ...) the channels and the message. Everything published is then sent right away."
-msgstr "برای هر نوع محتوا (محصولات، پست‌های وبلاگ، ...) یک بار کانال‌ها و متن پیام را انتخاب کنید. از آن به بعد هر چیزی که منتشر شود فوراً ارسال می‌شود."
-
-#. module: linkpey_connector
-#: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_config
-msgid "Configuration"
-msgstr "پیکربندی"
+#: model:ir.model,name:linkpey_connector.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
 
 #. module: linkpey_connector
 #. odoo-python
 #: code:addons/linkpey_connector/models/res_config_settings.py:0
-msgid "Connected, but no channel is enabled for the API. Enable channels in the LinkPey panel (Developer section)."
-msgstr "اتصال برقرار است، ولی هیچ کانالی برای API فعال نیست. در پنل لینک‌پی (بخش توسعه فنی) کانال‌ها را فعال کنید."
+msgid ""
+"Connected, but no channel is enabled for the API. Enable channels in the "
+"LinkPey panel (Developer section)."
+msgstr ""
+"اتصال برقرار است، ولی هیچ کانالی برای API فعال نیست. در پنل لینک‌پی (بخش "
+"توسعه فنی) کانال‌ها را فعال کنید."
 
 #. module: linkpey_connector
 #. odoo-python
 #: code:addons/linkpey_connector/models/res_config_settings.py:0
-#, python-format
 msgid "Connected: %s channel(s) enabled for the LinkPey API."
 msgstr "اتصال برقرار است: %s کانال برای API لینک‌پی فعال است."
 
@@ -183,26 +205,23 @@ msgstr "عملیات منوی رکورد"
 #. module: linkpey_connector
 #. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_job.py:0
-#, python-format
 msgid "Could not build the message: %s"
 msgstr "ساختن پیام ممکن نشد: %s"
 
 #. module: linkpey_connector
 #. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_api.py:0
-#, python-format
 msgid "Could not connect to LinkPey (%s)."
 msgstr "اتصال به لینک‌پی برقرار نشد (%s)."
 
 #. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "Create a publishing rule: content type, channels and message."
-msgstr "یک قانون انتشار بسازید: نوع محتوا، کانال‌ها و متن پیام."
-
-#. module: linkpey_connector
-#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "Create an account on linkpey.com and connect your messenger accounts (the accounts that are admins of your channels)."
-msgstr "در linkpey.com ثبت‌نام کنید و اکانت‌های پیام‌رسانتان را وصل کنید (اکانت‌هایی که ادمین کانال‌هایتان هستند)."
+msgid ""
+"Create an account on linkpey.com and connect your messenger accounts (the "
+"accounts that are admins of your channels)."
+msgstr ""
+"در linkpey.com ثبت‌نام کنید و اکانت‌های پیام‌رسانتان را وصل کنید (اکانت‌هایی"
+" که ادمین کانال‌هایتان هستند)."
 
 #. module: linkpey_connector
 #: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_rule_action
@@ -210,14 +229,32 @@ msgid "Create your first publishing rule"
 msgstr "اولین قانون انتشار را بسازید"
 
 #. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__create_uid
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__create_uid
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__create_date
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__create_date
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_list
 msgid "Date"
 msgstr "تاریخ"
 
 #. module: linkpey_connector
-#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
-msgid "e.g. New products"
-msgstr "مثلاً محصولات جدید"
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__display_name
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__display_name
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__display_name
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:linkpey_connector.field_website_published_mixin__display_name
+msgid "Display Name"
+msgstr ""
 
 #. module: linkpey_connector
 #: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__error
@@ -225,9 +262,33 @@ msgid "Error"
 msgstr "خطا"
 
 #. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Events"
+msgstr "رویدادها"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Every blog post is sent as soon as you publish it."
+msgstr "هر پست وبلاگ به‌محض انتشار ارسال می‌شود."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Every event is sent as soon as you publish it."
+msgstr "هر رویداد به‌محض انتشار ارسال می‌شود."
+
+#. module: linkpey_connector
 #: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_job_action
-msgid "Every message sent to LinkPey (automatically or by hand) and its result is listed here."
-msgstr "هر پیامی که (خودکار یا دستی) به لینک‌پی ارسال شود، با نتیجه‌اش اینجا نمایش داده می‌شود."
+msgid ""
+"Every message sent to LinkPey (automatically or by hand) and its result is "
+"listed here."
+msgstr ""
+"هر پیامی که (خودکار یا دستی) به لینک‌پی ارسال شود، با نتیجه‌اش اینجا نمایش "
+"داده می‌شود."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Every product is sent as soon as you publish it on the website."
+msgstr "هر محصول به‌محض انتشار در سایت ارسال می‌شود."
 
 #. module: linkpey_connector
 #: model:ir.model.fields.selection,name:linkpey_connector.selection__linkpey_job__state__failed
@@ -247,15 +308,18 @@ msgid "Filter"
 msgstr "فیلتر"
 
 #. module: linkpey_connector
-#. odoo-python
-#: code:addons/linkpey_connector/tools/template.py:0
-msgid "Full text"
-msgstr "متن کامل"
-
-#. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
 msgid "Getting started"
 msgstr "شروع کار"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__id
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__id
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__id
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__id
+#: model:ir.model.fields,field_description:linkpey_connector.field_website_published_mixin__id
+msgid "ID"
+msgstr ""
 
 #. module: linkpey_connector
 #: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__images
@@ -264,19 +328,36 @@ msgstr "تصاویر"
 
 #. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "In the LinkPey panel, <b>Developer</b> section: switch on API for those accounts and for your channels, then create your <b>API token</b> (copy it, it is shown only once)."
-msgstr "در پنل لینک‌پی، بخش <b>توسعه فنی</b>: API را برای همان اکانت‌ها و کانال‌هایتان روشن کنید، سپس <b>توکن API</b> بسازید (کپی‌اش کنید، فقط یک بار نمایش داده می‌شود)."
+msgid ""
+"In the LinkPey panel, <b>Developer</b> section: switch on API for those "
+"accounts and for your channels, then create your <b>API token</b> (copy it, "
+"it is shown only once)."
+msgstr ""
+"در پنل لینک‌پی، بخش <b>توسعه فنی</b>: API را برای همان اکانت‌ها و "
+"کانال‌هایتان روشن کنید، سپس <b>توکن API</b> بسازید (کپی‌اش کنید، فقط یک بار "
+"نمایش داده می‌شود)."
 
 #. module: linkpey_connector
 #: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_channel_action
-msgid "In the LinkPey panel, <b>Developer</b> section: switch on API for your messenger accounts and for your channels. Then, in Odoo, press <b>Refresh from LinkPey</b> (or Settings → LinkPey → Test connection)."
-msgstr "در پنل لینک‌پی، بخش <b>توسعه فنی</b>: API را برای اکانت‌های پیام‌رسان و کانال‌هایتان روشن کنید. سپس در اودو <b>به‌روزرسانی از لینک‌پی</b> را بزنید (یا تنظیمات ← لینک‌پی ← تست اتصال)."
+msgid ""
+"In the LinkPey panel, <b>Developer</b> section: switch on API for your "
+"messenger accounts and for your channels. Then, in Odoo, press <b>Refresh "
+"from LinkPey</b> (or Settings → LinkPey → Test connection)."
+msgstr ""
+"در پنل لینک‌پی، بخش <b>توسعه فنی</b>: API را برای اکانت‌های پیام‌رسان و "
+"کانال‌هایتان روشن کنید. سپس در اودو <b>به‌روزرسانی از لینک‌پی</b> را بزنید "
+"(یا تنظیمات ← لینک‌پی ← تست اتصال)."
 
 #. module: linkpey_connector
-#. odoo-python
-#: code:addons/linkpey_connector/tools/template.py:0
-msgid "Internal reference (products)"
-msgstr "کد محصول (محصولات)"
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid ""
+"In the message you can use {name}, {description}, {content}, {link}, "
+"{price}, {categories}, {hashtags}, {website}. A line whose values are empty "
+"is left out."
+msgstr ""
+"در متن پیام می‌توانید از {name}، {description}، {content}، {link}، {price}، "
+"{categories}، {hashtags} و {website} استفاده کنید. خطی که مقدارهایش خالی "
+"باشد حذف می‌شود."
 
 #. module: linkpey_connector
 #: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__key
@@ -284,10 +365,18 @@ msgid "Key"
 msgstr "کلید"
 
 #. module: linkpey_connector
-#. odoo-python
-#: code:addons/linkpey_connector/tools/template.py:0
-msgid "Link on the website"
-msgstr "لینک در وب‌سایت"
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__write_uid
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__write_uid
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_channel__write_date
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__write_date
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__write_date
+msgid "Last Updated on"
+msgstr ""
 
 #. module: linkpey_connector
 #: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_root
@@ -316,6 +405,21 @@ msgid "LinkPey channels"
 msgstr "کانال‌های لینک‌پی"
 
 #. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_error
+msgid "LinkPey connection error"
+msgstr "خطای اتصال لینک‌پی"
+
+#. module: linkpey_connector
+#. odoo-python
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+msgid ""
+"LinkPey did not answer in time. The message may have been sent: check the "
+"channel before sending again."
+msgstr ""
+"لینک‌پی به‌موقع پاسخ نداد. شاید پیام ارسال شده باشد: قبل از ارسال دوباره "
+"کانال را ببینید."
+
+#. module: linkpey_connector
 #. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_api.py:0
 msgid "LinkPey did not return JSON. Check the API address in the settings."
@@ -334,14 +438,8 @@ msgstr "قانون انتشار لینک‌پی"
 #. module: linkpey_connector
 #. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_api.py:0
-#, python-format
 msgid "LinkPey returned HTTP %s."
 msgstr "لینک‌پی پاسخ HTTP %s برگرداند."
-
-#. module: linkpey_connector
-#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_rule_count
-msgid "LinkPey rules"
-msgstr "قوانین لینک‌پی"
 
 #. module: linkpey_connector
 #: model:ir.model,name:linkpey_connector.model_linkpey_job
@@ -357,19 +455,34 @@ msgstr "ارسال‌های لینک‌پی"
 #. module: linkpey_connector
 #. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_api.py:0
-#, python-format
 msgid "LinkPey server error (HTTP %s)."
 msgstr "خطای سرور لینک‌پی (HTTP %s)."
 
 #. module: linkpey_connector
-#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "linkpey.com → panel → Developer section. Switch on API for your accounts and channels there too."
-msgstr "linkpey.com ← پنل ← بخش توسعه فنی. API اکانت‌ها و کانال‌هایتان را هم همان‌جا روشن کنید."
+#. odoo-python
+#: code:addons/linkpey_connector/models/res_config_settings.py:0
+msgid "LinkPey: choose at least one channel for \"%s\"."
+msgstr "لینک‌پی: برای «%s» دست‌کم یک کانال انتخاب کنید."
 
 #. module: linkpey_connector
-#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "lp_..."
-msgstr "lp_..."
+#: model:ir.actions.server,name:linkpey_connector.ir_cron_linkpey_send_ir_actions_server
+msgid "LinkPey: send pending messages"
+msgstr "لینک‌پی: ارسال پیام‌های در انتظار"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_blog_available
+msgid "Linkpey Blog Available"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_event_available
+msgid "Linkpey Event Available"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_product_available
+msgid "Linkpey Product Available"
+msgstr ""
 
 #. module: linkpey_connector
 #: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__max_images
@@ -379,7 +492,6 @@ msgstr "حداکثر تصویر"
 #. module: linkpey_connector
 #. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_rule.py:0
-#, python-format
 msgid "Max. images must be between 1 and %s."
 msgstr "حداکثر تصویر باید بین ۱ و %s باشد."
 
@@ -392,8 +504,24 @@ msgstr "اعضا"
 #: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__message
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_form
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
 msgid "Message"
 msgstr "پیام"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_blog_template
+msgid "Message of the blog posts"
+msgstr "متن پیام پست‌های وبلاگ"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_event_template
+msgid "Message of the events"
+msgstr "متن پیام رویدادها"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_product_template
+msgid "Message of the products"
+msgstr "متن پیام محصولات"
 
 #. module: linkpey_connector
 #: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__template
@@ -412,15 +540,19 @@ msgid "Model"
 msgstr "مدل"
 
 #. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "More"
+msgstr "بیشتر"
+
+#. module: linkpey_connector
 #: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__name
 msgid "Name"
 msgstr "نام"
 
 #. module: linkpey_connector
-#. odoo-python
-#: code:addons/linkpey_connector/tools/template.py:0
-msgid "Name / title"
-msgstr "نام / عنوان"
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_channel_names
+msgid "Names of the LinkPey channels"
+msgstr "نام کانال‌های لینک‌پی"
 
 #. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
@@ -433,19 +565,38 @@ msgid "No channel yet"
 msgstr "هنوز کانالی نیست"
 
 #. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid ""
+"No channel yet. In the LinkPey panel, Developer section, switch on API for "
+"your messenger account and for your channel, then press the button on the "
+"left."
+msgstr ""
+"هنوز کانالی نیست. در پنل لینک‌پی، بخش توسعه فنی، API را برای اکانت پیام‌رسان"
+" و برای کانال روشن کنید و بعد دکمه‌ی به‌روزرسانی کانال‌ها را بزنید."
+
+#. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_channel_view_search
 msgid "No longer enabled"
 msgstr "دیگر فعال نیست"
 
 #. module: linkpey_connector
-#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "Normally https://linkpey.com/api/public/"
-msgstr "معمولاً https://linkpey.com/api/public/"
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__scheduled_date
+msgid "Not before"
+msgstr "ارسال از تاریخ"
 
 #. module: linkpey_connector
 #: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_rule_action
-msgid "Not connected yet? Settings → LinkPey: paste the API token from linkpey.com (Developer section) and press Test connection."
-msgstr "هنوز وصل نشده‌اید؟ تنظیمات ← لینک‌پی: توکن API را از linkpey.com (بخش توسعه فنی) وارد کنید و تست اتصال را بزنید."
+msgid ""
+"Not connected yet? Settings → LinkPey: paste the API token from linkpey.com "
+"(Developer section) and press Test connection."
+msgstr ""
+"هنوز وصل نشده‌اید؟ تنظیمات ← لینک‌پی: توکن API را از linkpey.com (بخش توسعه "
+"فنی) وارد کنید و تست اتصال را بزنید."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Not connected:"
+msgstr "اتصال برقرار نیست:"
 
 #. module: linkpey_connector
 #: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_job_action
@@ -464,8 +615,11 @@ msgstr "فقط رکوردهای منطبق با"
 
 #. module: linkpey_connector
 #: model_terms:ir.actions.act_window,help:linkpey_connector.linkpey_channel_action
-msgid "Only the channels you enabled for the API on linkpey.com are listed here."
-msgstr "فقط کانال‌هایی که در linkpey.com برای API فعال کرده‌اید اینجا نمایش داده می‌شوند."
+msgid ""
+"Only the channels you enabled for the API on linkpey.com are listed here."
+msgstr ""
+"فقط کانال‌هایی که در linkpey.com برای API فعال کرده‌اید اینجا نمایش داده "
+"می‌شوند."
 
 #. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_form
@@ -479,8 +633,10 @@ msgstr "فیلتر اختیاری، مثلاً فقط بعضی دسته‌های
 
 #. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "Paste the token below and press <b>Test connection</b>."
-msgstr "توکن را در کادر پایین وارد کنید و <b>تست اتصال</b> را بزنید."
+msgid "Paste the token below and press <b>Save</b>: your channels appear."
+msgstr ""
+"توکن را در کادر زیر بگذارید و <b>ذخیره</b> را بزنید: کانال‌ها نمایش داده "
+"می‌شوند."
 
 #. module: linkpey_connector
 #: model:ir.model.fields.selection,name:linkpey_connector.selection__linkpey_job__state__pending
@@ -500,11 +656,6 @@ msgid "Platform"
 msgstr "پلتفرم"
 
 #. module: linkpey_connector
-#: model:ir.model.fields,help:linkpey_connector.field_linkpey_channel__key
-msgid "platform:chat_id"
-msgstr "platform:chat_id"
-
-#. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
 msgid "Preview"
 msgstr "پیش‌نمایش"
@@ -512,30 +663,37 @@ msgstr "پیش‌نمایش"
 #. module: linkpey_connector
 #. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_rule.py:0
-#, python-format
-msgid "Preview for \"%(name)s\" (%(images)s image(s)):\n\n%(message)s"
-msgstr "پیش‌نمایش «%(name)s» (%(images)s تصویر):\n\n%(message)s"
-
-#. module: linkpey_connector
-#. odoo-python
-#: code:addons/linkpey_connector/tools/template.py:0
-msgid "Price with currency (products)"
-msgstr "قیمت با واحد پول (محصولات)"
-
-#. module: linkpey_connector
-#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "Publish your products and posts to your <b>Telegram, Eitaa, Bale, Rubika, Soroush, iGap and Shad</b> channels as soon as they are published:"
-msgstr "محصولات و مطالبتان به محض انتشار در کانال‌های <b>تلگرام، ایتا، بله، روبیکا، سروش، آی‌گپ و شاد</b> شما منتشر می‌شوند:"
+msgid ""
+"Preview for \"%(name)s\" (%(images)s image(s)):\n"
+"\n"
+"%(message)s"
+msgstr ""
+"پیش‌نمایش «%(name)s» (%(images)s تصویر):\n"
+"\n"
+"%(message)s"
 
 #. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "Publishing"
-msgstr "انتشار"
+msgid "Products"
+msgstr "محصولات"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid ""
+"Publish your products and posts to your <b>Telegram, Eitaa, Bale, Rubika, "
+"Soroush, iGap and Shad</b> channels as soon as they are published:"
+msgstr ""
+"محصولات و مطالبتان به محض انتشار در کانال‌های <b>تلگرام، ایتا، بله، روبیکا، "
+"سروش، آی‌گپ و شاد</b> شما منتشر می‌شوند:"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_job__scheduled_date
+msgid "Publishing date of the record, when it is in the future."
+msgstr "تاریخ انتشار رکورد، وقتی در آینده است."
 
 #. module: linkpey_connector
 #: model:ir.actions.act_window,name:linkpey_connector.linkpey_rule_action
 #: model:ir.ui.menu,name:linkpey_connector.menu_linkpey_rules
-#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
 msgid "Publishing rules"
 msgstr "قوانین انتشار"
 
@@ -566,25 +724,31 @@ msgid "Rule"
 msgstr "قانون"
 
 #. module: linkpey_connector
-#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "rule(s)"
-msgstr "قانون"
-
-#. module: linkpey_connector
-#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "Rules"
-msgstr "قوانین"
-
-#. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_form
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_list
 msgid "Send again"
 msgstr "ارسال دوباره"
 
 #. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Send automatically"
+msgstr "ارسال خودکار"
+
+#. module: linkpey_connector
 #: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__auto_send
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
 msgid "Send automatically when published"
 msgstr "ارسال خودکار هنگام انتشار"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_blog_enabled
+msgid "Send blog posts"
+msgstr "ارسال پست‌های وبلاگ"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_event_enabled
+msgid "Send events"
+msgstr "ارسال رویدادها"
 
 #. module: linkpey_connector
 #: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__send_images
@@ -599,11 +763,41 @@ msgid "Send log"
 msgstr "گزارش ارسال‌ها"
 
 #. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_product_enabled
+msgid "Send products"
+msgstr "ارسال محصولات"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_blog_images
+msgid "Send the images of the blog posts"
+msgstr "ارسال تصاویر پست‌های وبلاگ"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_event_images
+msgid "Send the images of the events"
+msgstr "ارسال تصاویر رویدادها"
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_res_config_settings__linkpey_product_images
+msgid "Send the images of the products"
+msgstr "ارسال تصاویر محصولات"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Send the images too"
+msgstr "تصاویر هم ارسال شود"
+
+#. module: linkpey_connector
 #. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_rule.py:0
-#, python-format
+#: code:addons/linkpey_connector/tests/test_linkpey.py:0
 msgid "Send to LinkPey (%s)"
 msgstr "ارسال به لینک‌پی (%s)"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Send to these channels"
+msgstr "ارسال به این کانال‌ها"
 
 #. module: linkpey_connector
 #: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_rule__job_ids
@@ -644,33 +838,31 @@ msgid "Settings"
 msgstr "تنظیمات"
 
 #. module: linkpey_connector
-#. odoo-python
-#: code:addons/linkpey_connector/tools/template.py:0
-msgid "Short description"
-msgstr "خلاصه"
-
-#. module: linkpey_connector
 #: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__state
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_job_view_search
 msgid "Status"
 msgstr "وضعیت"
 
 #. module: linkpey_connector
-#. odoo-python
-#: code:addons/linkpey_connector/tools/template.py:0
-msgid "Tags"
-msgstr "برچسب‌ها"
-
-#. module: linkpey_connector
-#. odoo-python
-#: code:addons/linkpey_connector/tools/template.py:0
-msgid "Tags as #hashtags"
-msgstr "برچسب‌ها به‌صورت #هشتگ"
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid ""
+"Switch on what you want to send (blog posts, products, ...), tick the "
+"channels and save."
+msgstr ""
+"هر چه می‌خواهید ارسال شود (پست وبلاگ، محصول، ...) روشن کنید، کانال‌ها را تیک"
+" بزنید و ذخیره کنید."
 
 #. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "Test connection"
-msgstr "تست اتصال"
+msgid "Test connection and refresh channels"
+msgstr "تست اتصال و به‌روزرسانی کانال‌ها"
+
+#. module: linkpey_connector
+#. odoo-python
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+#: code:addons/linkpey_connector/models/res_config_settings.py:0
+msgid "The LinkPey API token is not set (Settings → LinkPey)."
+msgstr "توکن API لینک‌پی تنظیم نشده است (تنظیمات ← لینک‌پی)."
 
 #. module: linkpey_connector
 #. odoo-python
@@ -680,9 +872,9 @@ msgstr "پاسخ channels/ شبیه API لینک‌پی نیست."
 
 #. module: linkpey_connector
 #. odoo-python
-#: code:addons/linkpey_connector/models/linkpey_api.py:0
-msgid "The LinkPey API token is not set (Settings → LinkPey)."
-msgstr "توکن API لینک‌پی تنظیم نشده است (تنظیمات ← لینک‌پی)."
+#: code:addons/linkpey_connector/models/linkpey_rule.py:0
+msgid "The filter of the rule is not valid: %s"
+msgstr "فیلتر این قانون معتبر نیست: %s"
 
 #. module: linkpey_connector
 #. odoo-python
@@ -720,15 +912,51 @@ msgid "Username"
 msgstr "نام کاربری"
 
 #. module: linkpey_connector
-#. odoo-python
-#: code:addons/linkpey_connector/tools/template.py:0
-msgid "Website / company name"
-msgstr "نام وب‌سایت / شرکت"
+#: model:ir.model,name:linkpey_connector.model_website_published_mixin
+msgid "Website Published Mixin"
+msgstr ""
 
 #. module: linkpey_connector
 #: model:ir.model.fields,help:linkpey_connector.field_linkpey_rule__res_model
 msgid "Website content that has a Publish button."
 msgstr "محتوای وب‌سایت که دکمه‌ی انتشار دارد."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid ""
+"What is sent: for the records that match your rules, the message text, the "
+"images and the channel ID go to linkpey.com, which posts them. Nothing is "
+"sent before you enter a token and switch on a content type."
+msgstr ""
+"چه چیزی ارسال می‌شود: برای محتوایی که ارسالش را روشن کرده‌اید، متن پیام، "
+"تصاویر و شناسه‌ی کانال به linkpey.com می‌رود تا منتشر شود. تا توکن وارد "
+"نکنید و نوع محتوایی را روشن نکنید، چیزی ارسال نمی‌شود."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "Your channels"
+msgstr "کانال‌های شما"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
+msgid "e.g. New products"
+msgstr "مثلاً محصولات جدید"
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "linkpey.com → panel → Developer section. Paste it and press Save."
+msgstr ""
+"linkpey.com ← پنل ← توسعه فنی. توکن را اینجا بگذارید و ذخیره را بزنید."
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "lp_..."
+msgstr "lp_..."
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_channel__key
+msgid "platform:chat_id"
+msgstr "platform:chat_id"
 
 #. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
@@ -737,27 +965,60 @@ msgstr "{name} {description} {link}"
 
 #. module: linkpey_connector
 #. odoo-python
-#: code:addons/linkpey_connector/models/linkpey_api.py:0
-msgid "LinkPey did not answer in time. The message may have been sent: check the channel before sending again."
-msgstr "لینک‌پی به‌موقع پاسخ نداد. شاید پیام ارسال شده باشد: قبل از ارسال دوباره کانال را ببینید."
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Categories"
+msgstr "دسته‌ها"
 
 #. module: linkpey_connector
 #. odoo-python
-#: code:addons/linkpey_connector/models/linkpey_rule.py:0
-msgid "The filter of the rule is not valid: %s"
-msgstr "فیلتر این قانون معتبر نیست: %s"
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Full text"
+msgstr "متن کامل"
 
 #. module: linkpey_connector
-#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__scheduled_date
-msgid "Not before"
-msgstr "ارسال از تاریخ"
+#. odoo-python
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Internal reference (products)"
+msgstr "کد محصول (محصولات)"
 
 #. module: linkpey_connector
-#: model:ir.model.fields,help:linkpey_connector.field_linkpey_job__scheduled_date
-msgid "Publishing date of the record, when it is in the future."
-msgstr "تاریخ انتشار رکورد، وقتی در آینده است."
+#. odoo-python
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Link on the website"
+msgstr "لینک در وب‌سایت"
 
 #. module: linkpey_connector
-#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
-msgid "What is sent: for the records that match your rules, the message text, the images and the channel ID go to linkpey.com, which posts them. Nothing is sent before you enter a token and create a rule."
-msgstr "چه چیزی ارسال می‌شود: برای رکوردهایی که با قانون‌های شما جور هستند، متن پیام، تصاویر و شناسه‌ی کانال به linkpey.com می‌رود تا منتشر شود. تا توکن وارد نکنید و قانون نسازید، چیزی ارسال نمی‌شود."
+#. odoo-python
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Name / title"
+msgstr "نام / عنوان"
+
+#. module: linkpey_connector
+#. odoo-python
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Price with currency (products)"
+msgstr "قیمت با واحد پول (محصولات)"
+
+#. module: linkpey_connector
+#. odoo-python
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Short description"
+msgstr "خلاصه"
+
+#. module: linkpey_connector
+#. odoo-python
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Tags"
+msgstr "برچسب‌ها"
+
+#. module: linkpey_connector
+#. odoo-python
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Tags as #hashtags"
+msgstr "برچسب‌ها به‌صورت #هشتگ"
+
+#. module: linkpey_connector
+#. odoo-python
+#: code:addons/linkpey_connector/tools/template.py:0
+msgid "Website / company name"
+msgstr "نام وب‌سایت / شرکت"

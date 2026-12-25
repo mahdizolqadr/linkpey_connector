@@ -14,37 +14,79 @@
                                 <ol>
                                     <li>Create an account on linkpey.com and connect your messenger accounts (the accounts that are admins of your channels).</li>
                                     <li>In the LinkPey panel, <b>Developer</b> section: switch on API for those accounts and for your channels, then create your <b>API token</b> (copy it, it is shown only once).</li>
-                                    <li>Paste the token below and press <b>Test connection</b>.</li>
-                                    <li>Create a publishing rule: content type, channels and message.</li>
+                                    <li>Paste the token below and press <b>Save</b>: your channels appear.</li>
+                                    <li>Switch on what you want to send (blog posts, products, ...), tick the channels and save.</li>
                                 </ol>
-                                <p>What is sent: for the records that match your rules, the message text, the images and the channel ID go to linkpey.com, which posts them. Nothing is sent before you enter a token and create a rule.</p>
+                                <p>What is sent: for the records that match your rules, the message text, the images and the channel ID go to linkpey.com, which posts them. Nothing is sent before you enter a token and switch on a content type.</p>
                             </div>
                         </div>
                     </block>
                     <block title="Connection" name="linkpey_connection">
-                        <setting string="API token" help="linkpey.com → panel → Developer section. Switch on API for your accounts and channels there too.">
+                        <setting string="API token" help="linkpey.com → panel → Developer section. Paste it and press Save.">
                             <field name="linkpey_api_token" password="True" placeholder="lp_..."/>
                             <div class="mt8">
-                                <button name="action_linkpey_test" type="object" string="Test connection" icon="oi-arrow-right" class="btn-link"/>
+                                <button name="action_linkpey_test" type="object" string="Test connection and refresh channels" icon="oi-arrow-right" class="btn-link"/>
                             </div>
+                            <field name="linkpey_api_base_url" groups="base.group_no_one"/>
                         </setting>
-                        <setting string="API address" help="Normally https://linkpey.com/api/public/">
-                            <field name="linkpey_api_base_url"/>
+                        <setting string="Your channels" invisible="not linkpey_api_token">
+                            <field name="linkpey_channel_count" invisible="1"/>
+                            <div class="text-danger" invisible="not linkpey_error">
+                                Not connected: <field name="linkpey_error" class="oe_inline" readonly="1"/>
+                            </div>
+                            <field name="linkpey_channel_names" readonly="1" invisible="not linkpey_channel_count" class="fw-bold"/>
+                            <div class="text-warning" invisible="linkpey_channel_count or linkpey_error">
+                                No channel yet. In the LinkPey panel, Developer section, switch on API for your messenger account and for your channel, then press the button on the left.
+                            </div>
                         </setting>
                     </block>
-                    <block title="Publishing" name="linkpey_publishing">
-                        <setting string="Publishing rules" help="Choose once per content type (products, blog posts, ...) the channels and the message. Everything published is then sent right away.">
-                            <field name="linkpey_rule_count" readonly="1"/> rule(s)
-                            <div class="mt8">
-                                <button name="%(linkpey_connector.linkpey_rule_action)d" type="action" string="Rules" icon="oi-arrow-right" class="btn-link"/>
+                    <block title="Send automatically when published" name="linkpey_publishing" invisible="not linkpey_channel_count">
+                        <setting id="linkpey_blog" string="Blog posts" help="Every blog post is sent as soon as you publish it." invisible="not linkpey_blog_available" class="col-12 col-lg-12">
+                            <field name="linkpey_blog_available" invisible="1"/>
+                            <div class="mt8"><field name="linkpey_blog_enabled"/><label for="linkpey_blog_enabled" string="Send automatically"/></div>
+                            <div invisible="not linkpey_blog_enabled" class="mt16">
+                                <div><label for="linkpey_blog_channel_ids" string="Send to these channels" class="fw-bold"/></div>
+                                <field name="linkpey_blog_channel_ids" widget="many2many_checkboxes" options="{'no_create': True}"/>
+                                <div class="mt16"><label for="linkpey_blog_template" string="Message" class="fw-bold"/></div>
+                                <field name="linkpey_blog_template"/>
+                                <div class="mt8">
+                                    <field name="linkpey_blog_images"/>
+                                    <label for="linkpey_blog_images" string="Send the images too"/>
+                                </div>
                             </div>
                         </setting>
-                        <setting string="Channels" help="Channels of your LinkPey account enabled for the API.">
-                            <field name="linkpey_channel_count" readonly="1"/> channel(s)
-                            <div class="mt8">
-                                <button name="%(linkpey_connector.linkpey_channel_action)d" type="action" string="Channels" icon="oi-arrow-right" class="btn-link"/>
-                                <button name="%(linkpey_connector.linkpey_job_action)d" type="action" string="Send log" icon="oi-arrow-right" class="btn-link"/>
+                        <setting id="linkpey_product" string="Products" help="Every product is sent as soon as you publish it on the website." invisible="not linkpey_product_available" class="col-12 col-lg-12">
+                            <field name="linkpey_product_available" invisible="1"/>
+                            <div class="mt8"><field name="linkpey_product_enabled"/><label for="linkpey_product_enabled" string="Send automatically"/></div>
+                            <div invisible="not linkpey_product_enabled" class="mt16">
+                                <div><label for="linkpey_product_channel_ids" string="Send to these channels" class="fw-bold"/></div>
+                                <field name="linkpey_product_channel_ids" widget="many2many_checkboxes" options="{'no_create': True}"/>
+                                <div class="mt16"><label for="linkpey_product_template" string="Message" class="fw-bold"/></div>
+                                <field name="linkpey_product_template"/>
+                                <div class="mt8">
+                                    <field name="linkpey_product_images"/>
+                                    <label for="linkpey_product_images" string="Send the images too"/>
+                                </div>
                             </div>
+                        </setting>
+                        <setting id="linkpey_event" string="Events" help="Every event is sent as soon as you publish it." invisible="not linkpey_event_available" class="col-12 col-lg-12">
+                            <field name="linkpey_event_available" invisible="1"/>
+                            <div class="mt8"><field name="linkpey_event_enabled"/><label for="linkpey_event_enabled" string="Send automatically"/></div>
+                            <div invisible="not linkpey_event_enabled" class="mt16">
+                                <div><label for="linkpey_event_channel_ids" string="Send to these channels" class="fw-bold"/></div>
+                                <field name="linkpey_event_channel_ids" widget="many2many_checkboxes" options="{'no_create': True}"/>
+                                <div class="mt16"><label for="linkpey_event_template" string="Message" class="fw-bold"/></div>
+                                <field name="linkpey_event_template"/>
+                                <div class="mt8">
+                                    <field name="linkpey_event_images"/>
+                                    <label for="linkpey_event_images" string="Send the images too"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting string="More" class="col-12 col-lg-12">
+                            <div class="text-muted">In the message you can use {name}, {description}, {content}, {link}, {price}, {categories}, {hashtags}, {website}. A line whose values are empty is left out.</div>
+                            <button name="%(linkpey_connector.linkpey_job_action)d" type="action" string="Send log" icon="oi-arrow-right" class="btn-link"/>
+                            <button name="%(linkpey_connector.linkpey_rule_action)d" type="action" string="Advanced rules (other content, filters)" icon="oi-arrow-right" class="btn-link"/>
                         </setting>
                     </block>
                 </app>

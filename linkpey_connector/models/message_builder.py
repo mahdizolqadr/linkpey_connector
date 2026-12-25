@@ -1,5 +1,7 @@
 """Values of a record for the message template, and its images, for any website content."""
 import base64
+import json
+import re
 
 from odoo import fields
 from odoo.tools import html2plaintext
@@ -18,6 +20,9 @@ CATEGORY_FIELDS = ("public_categ_ids", "categ_id", "blog_id", "event_type_id", "
 TAG_FIELDS = ("product_tag_ids", "tag_ids")
 IMAGE_FIELDS = ("image_1024", "image_1920")
 EXTRA_IMAGE_FIELDS = ("product_template_image_ids",)
+HTML_IMAGE_FIELDS = ("content",)  # images inside the text (blog posts)
+IMAGE_URL_RE = re.compile(r"/web/image/(\d+)")
+IMG_SRC_RE = re.compile(r"<img\b[^>]*?\bsrc=[\"']([^\"']+)[\"']", re.IGNORECASE)
 
 
 def _text(record, field_name):
@@ -137,6 +142,40 @@ def _media_file(b64_value):
     return {"content_type": mimetype, "data": data.decode()}
 
 
+def _attachment_file(record, url):
+    """Image of an attachment URL (/web/image/<id>-...) used by the record. Only what a visitor
+    can see: public images, or the images of the record itself."""
+    match = IMAGE_URL_RE.search(url or "")
+    if match:
+        attachment = record.env["ir.attachment"].sudo().browse(int(match.group(1))).exists()
+    elif (url or "").startswith("/"):
+        attachment = record.env["ir.attachment"].sudo().search(
+            [("url", "=", url.split("?")[0]), ("type", "=", "binary")], limit=1)
+    else:
+        return None
+    own = attachment.res_model == record._name and attachment.res_id == record.id
+    if not attachment or not (attachment.public or own):
+        return None
+    return _media_file(attachment.datas)
+
+
+def _page_images(record):
+    """URLs of the cover, then of the images in the text (blog posts, events, ...)."""
+    urls = []
+    if "cover_properties" in record._fields:
+        try:
+            cover = json.loads(record.cover_properties or "{}").get("background-image") or ""
+        except (ValueError, AttributeError):
+            cover = ""
+        match = re.search(r"url\([\"']?(.*?)[\"']?\)", cover)
+        if match:
+            urls.append(match.group(1))
+    for name in HTML_IMAGE_FIELDS:
+        if name in record._fields:
+            urls += IMG_SRC_RE.findall(str(record[name] or ""))
+    return list(dict.fromkeys(urls))
+
+
 def collect_images(record, max_images=tpl.MAX_ALBUM_ITEMS):
     files = []
     max_images = max(0, min(int(max_images or 0), tpl.MAX_ALBUM_ITEMS))
@@ -156,6 +195,12 @@ def collect_images(record, max_images=tpl.MAX_ALBUM_ITEMS):
                 if len(files) >= max_images:
                     break
                 add(image)
+    for url in _page_images(record):
+        if len(files) >= max_images:
+            break
+        item = _attachment_file(record, url)
+        if item and item not in files:
+            files.append(item)
     return files[:max_images]
 
 

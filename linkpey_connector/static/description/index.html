@@ -21,7 +21,8 @@
                 <li><b>Message template</b> with placeholders: <code>{name}</code>, <code>{description}</code>,
                     <code>{price}</code>, <code>{link}</code>, <code>{sku}</code>, <code>{categories}</code>,
                     <code>{hashtags}</code> ...</li>
-                <li><b>Images</b>: the main image, or an album with the extra product images.</li>
+                <li><b>Images</b>: the main image, or an album with the extra product images; for blog posts
+                    the cover and the images of the text.</li>
             </ul>
         </div>
         <div class="oe_span6">
@@ -68,24 +69,25 @@
             <h4>2. In Odoo</h4>
             <ol>
                 <li>Install this app (it needs the <b>Website</b> app).</li>
-                <li><i>Settings → LinkPey</i>: paste the API token and press <b>Test connection</b>.
-                    The channels you enabled are listed under <i>LinkPey → Configuration → Channels</i>.</li>
-                <li><i>LinkPey → Publishing rules → New</i>: choose the content type (e.g. <i>Product</i> or
-                    <i>Blog Post</i>), tick the channels, adjust the message, save.</li>
+                <li><i>Settings → LinkPey</i>: paste the API token and press <b>Save</b>. Your channels are listed on the
+                    same page.</li>
+                <li>Switch on what you want to send (blog posts, products, events), tick the channels, adjust the
+                    message, save.</li>
                 <li>Publish a product or a post on your website: a few seconds later it is in your channels.
                     Every send and its result is in <i>LinkPey → Send log</i>.</li>
+                <li>Other content types and filters: <i>LinkPey → Advanced → Publishing rules</i>.</li>
             </ol>
             <h4>External service and data</h4>
             <p>This app <b>requires an account on linkpey.com</b>, an external service. For the records that match
                 your publishing rules, it sends to linkpey.com the message text built from your template, the images
-                of the record and the ID of the channel. Nothing is sent before you enter an API token and create a
-                rule.</p>
+                of the record and the ID of the channel. Nothing is sent before you enter an API token and switch on a
+                content type.</p>
             <h4>Good to know</h4>
             <ul>
                 <li>The limits of your LinkPey plan apply (number of posts, size of the files).</li>
                 <li>A caption is at most 1000 characters for an album and 1500 for one image; longer texts are
                     shortened automatically, the link is kept.</li>
-                <li>No channel listed after <i>Test connection</i>? Check in the Developer section that both the
+                <li>No channel listed after <i>Save</i>? Check in the Developer section that both the
                     account and the channel have API switched on, and that the account is an admin of the
                     channel.</li>
             </ul>

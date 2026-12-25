@@ -4,7 +4,7 @@ from unittest.mock import patch
 import requests
 
 from odoo import fields
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import mute_logger
 
@@ -185,6 +185,58 @@ class TestLinkpey(TransactionCase):
                 self.assertRaises(LinkPeyError) as error:
             client.send_to_channel("telegram", "-1001", "x")
         self.assertFalse(error.exception.transport)
+
+    def test_settings_page(self):
+        """Token saved: the channels are loaded. Switched on: a rule is made, and publishing sends."""
+        if "blog.post" not in self.env:
+            self.skipTest("website_blog is not installed")
+        Settings = self.env["res.config.settings"]
+        self.env["linkpey.rule"].search([("res_model", "=", "blog.post")]).unlink()
+        items = [{"entity_id": "-1001", "platform": "telegram", "title": "News", "username": "news",
+                  "platform_display_name": "Telegram"}]
+        with patch(API + ".get_channels", return_value=items) as get_channels:
+            Settings.create({"linkpey_api_token": "lp_new"}).set_values()
+            self.assertEqual(get_channels.call_count, 1)
+            settings = Settings.create({})
+            self.assertEqual(settings.linkpey_channel_names, "Telegram — News (@news)")
+            self.assertFalse(settings.linkpey_blog_enabled)
+            settings.linkpey_blog_enabled = True
+            with self.assertRaises(UserError):
+                settings.set_values()
+            settings._onchange_linkpey_blog_enabled()
+            settings.set_values()
+            self.assertEqual(get_channels.call_count, 1, "same token: not loaded again")
+        rule = self.env["linkpey.rule"].search([("res_model", "=", "blog.post")])
+        self.assertEqual(rule.channel_ids, self.channel_tg)
+        post = self.env["blog.post"].create({"name": "Hello", "blog_id": self.env["blog.blog"].create({"name": "B"}).id})
+        post.is_published = True
+        self.assertEqual(len(self._jobs(post)), 1)
+        settings = Settings.create({})
+        self.assertTrue(settings.linkpey_blog_enabled)
+        settings.linkpey_blog_enabled = False
+        settings.set_values()
+        self.assertFalse(rule.auto_send)
+        self.assertEqual(rule.channel_ids, self.channel_tg, "kept for the next time")
+
+    def test_settings_connection_error_is_shown(self):
+        Settings = self.env["res.config.settings"]
+        with patch(API + ".get_channels", side_effect=LinkPeyError("bad token")):
+            Settings.create({"linkpey_api_token": "lp_bad"}).set_values()
+        self.assertEqual(Settings.create({}).linkpey_error, "bad token")
+
+    def test_blog_images(self):
+        if "blog.post" not in self.env:
+            self.skipTest("website_blog is not installed")
+        def attachment(color, **vals):
+            image = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk%sPj/HwAEggH/" % color
+            return self.env["ir.attachment"].create(dict({"name": "i.png", "datas": image + "A" * (-len(image) % 4)}, **vals))
+        cover, inside, private = attachment("+M", public=True), attachment("+N", public=True), attachment("+O")
+        post = self.env["blog.post"].create({
+            "name": "Hello", "blog_id": self.env["blog.blog"].create({"name": "B"}).id,
+            "cover_properties": '{"background-image": "url(/web/image/%s-a/i.png)"}' % cover.id,
+            "content": '<p>x<img src="/web/image/%s-a/i.png"/><img src="/web/image/%s"/></p>' % (inside.id, private.id)})
+        images = [item["data"] for item in message_builder.collect_images(post, 10)]
+        self.assertEqual(images, [cover.datas.decode(), inside.datas.decode()], "private files are never sent")
 
     def test_sync_channels(self):
         items = [{"entity_id": "-1001", "platform": "telegram", "title": "News 2", "platform_display_name": "Telegram"},
