@@ -1,7 +1,15 @@
 {
-    "name": "LinkPey - Publish to Messenger Channels",
+    "name": "Publish to Messengers",
     "summary": "Send products, blog posts and other website content to Telegram, Eitaa, Bale, "
                "Rubika, Soroush, iGap and Shad channels automatically when they are published",
+    "description": """
+Publishes website content to messenger channels through LinkPey (https://linkpey.com).
+
+This app requires an external service: a LinkPey account and its API token.
+Data sent to linkpey.com, only for the records that match the rules you create: the message
+text built from your template, the images of the record and the ID of the channel. Nothing is
+sent before you enter an API token and create a publishing rule.
+""",
     "version": "19.0.1.0.0",
     "category": "Website",
     "author": "LinkPey",

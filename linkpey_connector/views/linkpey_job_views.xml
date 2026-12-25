@@ -40,6 +40,7 @@
                         <group>
                             <field name="manual"/>
                             <field name="attempts"/>
+                            <field name="scheduled_date" invisible="not scheduled_date"/>
                             <field name="sent_date"/>
                             <field name="result"/>
                             <field name="images"/>

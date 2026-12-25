@@ -1,9 +1,14 @@
+import logging
+
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
+from odoo.tools.safe_eval import datetime as safe_datetime
 from odoo.tools.safe_eval import safe_eval
 
 from ..tools import template as tpl
 from . import message_builder
+
+_logger = logging.getLogger(__name__)
 
 
 class LinkpeyRule(models.Model):
@@ -41,8 +46,15 @@ class LinkpeyRule(models.Model):
             model = self.env.registry[name]
             if model._abstract or model._transient:
                 continue
-            if "is_published" in model._fields and "website_url" in model._fields:
-                names.append(name)
+            published = model._fields.get("is_published")
+            # inherited (_inherits): users and product variants are published through their parent
+            if not published or published.inherited or "website_url" not in model._fields:
+                continue
+            # no page of its own on the website (snippet filters, checkout steps, tags, ...)
+            compute = getattr(model, "_compute_website_url", None)
+            if compute and compute.__qualname__.startswith("WebsitePublishedMixin."):
+                continue
+            names.append(name)
         # ir.model names are translated in the user's language
         labels = {m.model: m.name for m in self.env["ir.model"].sudo().search([("model", "in", names)])}
         return sorted(((n, labels.get(n) or self.env[n]._description or n) for n in names), key=lambda item: item[1])
@@ -72,11 +84,27 @@ class LinkpeyRule(models.Model):
             if not 1 <= rule.max_images <= tpl.MAX_ALBUM_ITEMS:
                 raise UserError(self.env._("Max. images must be between 1 and %s.", tpl.MAX_ALBUM_ITEMS))
 
+    @api.constrains("filter_domain", "res_model")
+    def _check_filter_domain(self):
+        for rule in self:
+            try:
+                self.env[rule.res_model].sudo().search(rule._get_filter_domain(), limit=1)
+            except Exception as err:  # noqa: BLE001
+                raise ValidationError(self.env._("The filter of the rule is not valid: %s", err)) from err
+
     # ------------------------------------------------------------------ matching
+
+    def _get_filter_domain(self):
+        self.ensure_one()
+        return safe_eval(self.filter_domain or "[]", {
+            "uid": self.env.uid,
+            "datetime": safe_datetime,
+            "context_today": lambda: fields.Date.context_today(self),
+        })
 
     def _filter_records(self, records):
         self.ensure_one()
-        domain = safe_eval(self.filter_domain or "[]")
+        domain = self._get_filter_domain()
         return records.filtered_domain(domain) if domain else records
 
     @api.model
@@ -91,9 +119,13 @@ class LinkpeyRule(models.Model):
     @api.model
     def _on_published(self, records):
         """Called when website content becomes published (create or write)."""
-        rules = self._rules_for(records)
-        if rules:
-            jobs = rules._enqueue(records)
+        for rule in self._rules_for(records):
+            try:
+                with self.env.cr.savepoint():
+                    jobs = rule._enqueue(records)
+            except Exception:  # noqa: BLE001 - a broken rule must never block publishing
+                _logger.exception("LinkPey: rule %s could not be applied", rule.id)
+                continue
             jobs._schedule_now()
 
     def _enqueue(self, records, manual=False):
@@ -130,6 +162,9 @@ class LinkpeyRule(models.Model):
     def action_send_records(self, records):
         """Manual send (Action menu of the records, see action_create_contextual_action)."""
         self.ensure_one()
+        # editors may send the records they can edit; the rules themselves are for administrators
+        records.check_access("write")
+        self = self.sudo()
         if not self.channel_ids:
             raise UserError(self.env._("Choose at least one channel in the LinkPey rule \"%s\".", self.name))
         jobs = self._enqueue(records, manual=True)

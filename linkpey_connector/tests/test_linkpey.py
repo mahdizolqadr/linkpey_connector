@@ -1,8 +1,15 @@
+from datetime import timedelta
 from unittest.mock import patch
 
-from odoo.tests import TransactionCase, tagged
+import requests
 
-from ..models.linkpey_api import LinkPeyError
+from odoo import fields
+from odoo.exceptions import ValidationError
+from odoo.tests import TransactionCase, tagged
+from odoo.tools import mute_logger
+
+from ..models import message_builder
+from ..models.linkpey_api import LinkPeyClient, LinkPeyError
 
 API = "odoo.addons.linkpey_connector.models.linkpey_api.LinkPeyClient"
 
@@ -131,6 +138,53 @@ class TestLinkpey(TransactionCase):
         action = self.rule.action_id
         self.rule.unlink()
         self.assertFalse(action.exists())
+
+    def test_manual_send_by_editor(self):
+        editor = self.env["res.users"].create({
+            "name": "Editor", "login": "linkpey_editor",
+            "group_ids": [(6, 0, [self.env.ref("base.group_user").id, self.env.ref("website.group_website_designer").id])]})
+        page = self._page()
+        self.rule.with_user(editor).action_send_records(page.with_user(editor))
+        self.assertEqual(len(self._jobs(page)), 2)
+
+    def test_broken_rule_never_blocks_publishing(self):
+        with self.assertRaises(ValidationError):
+            self.rule.filter_domain = "[('no_such_field', '=', 1)]"
+        page = self._page()
+        with patch.object(type(self.rule), "_get_filter_domain", side_effect=ValueError("broken")), \
+                mute_logger("odoo.addons.linkpey_connector.models.linkpey_rule"):
+            page.is_published = True
+        self.assertTrue(page.is_published)
+        self.assertFalse(self._jobs(page))
+
+    def test_message_in_website_language(self):
+        self.env["res.lang"]._activate_lang("fa_IR")
+        lang = self.env["res.lang"]._lang_get("fa_IR")
+        page = self._page()
+        page.website_id.write({"language_ids": [(4, lang.id)], "default_lang_id": lang.id})
+        page.is_published = True
+        self.assertEqual(message_builder.in_website_language(page).env.lang, "fa_IR")
+
+    def test_planned_content_waits(self):
+        page = self._page()
+        page.is_published = True
+        jobs = self._jobs(page)
+        planned = fields.Datetime.now() + timedelta(days=1)
+        with patch.object(message_builder, "future_publish_date", return_value=planned), \
+                patch(API + ".send_to_channel") as send:
+            jobs._process()
+            self.env["linkpey.job"]._cron_process_pending()
+        send.assert_not_called()
+        self.assertEqual(jobs.mapped("state"), ["pending", "pending"])
+        self.assertEqual(jobs[0].scheduled_date, planned)
+
+    def test_read_timeout_is_not_retried(self):
+        client = LinkPeyClient("lp_test", env=self.env)
+        with patch("requests.request", side_effect=requests.exceptions.ReadTimeout()), \
+                mute_logger("odoo.addons.linkpey_connector.models.linkpey_api"), \
+                self.assertRaises(LinkPeyError) as error:
+            client.send_to_channel("telegram", "-1001", "x")
+        self.assertFalse(error.exception.transport)
 
     def test_sync_channels(self):
         items = [{"entity_id": "-1001", "platform": "telegram", "title": "News 2", "platform_display_name": "Telegram"},

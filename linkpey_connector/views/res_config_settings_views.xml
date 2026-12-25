@@ -17,6 +17,7 @@
                                     <li>Paste the token below and press <b>Test connection</b>.</li>
                                     <li>Create a publishing rule: content type, channels and message.</li>
                                 </ol>
+                                <p>What is sent: for the records that match your rules, the message text, the images and the channel ID go to linkpey.com, which posts them. Nothing is sent before you enter a token and create a rule.</p>
                             </div>
                         </div>
                     </block>
@@ -55,7 +56,6 @@
         <field name="name">Settings</field>
         <field name="res_model">res.config.settings</field>
         <field name="view_mode">form</field>
-        <field name="target">inline</field>
         <field name="context">{'module': 'linkpey_connector', 'bin_size': False}</field>
     </record>
 </odoo>

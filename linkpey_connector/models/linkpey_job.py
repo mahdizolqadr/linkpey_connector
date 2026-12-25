@@ -1,6 +1,6 @@
 import logging
 
-from odoo import SUPERUSER_ID, api, fields, models
+from odoo import SUPERUSER_ID, api, fields, models, modules
 
 from . import message_builder
 from .linkpey_api import LinkPeyClient, LinkPeyError
@@ -38,6 +38,8 @@ class LinkpeyJob(models.Model):
     error = fields.Text("Error", readonly=True)
     result = fields.Char("Answer", readonly=True, help="Answer of LinkPey")
     sent_date = fields.Datetime("Sent on", readonly=True)
+    scheduled_date = fields.Datetime("Not before", readonly=True, index=True,
+                                     help="Publishing date of the record, when it is in the future.")
 
     # ------------------------------------------------------------------ scheduling
 
@@ -70,16 +72,18 @@ class LinkpeyJob(models.Model):
 
     @api.model
     def _cron_process_pending(self):
-        jobs = self.search([("state", "=", "pending")], order="id", limit=500)
+        due = [("state", "=", "pending"),
+               "|", ("scheduled_date", "=", False), ("scheduled_date", "<=", fields.Datetime.now())]
+        jobs = self.search(due, order="id", limit=500)
         jobs._process(max_records=50)
-        if self.search_count([("state", "=", "pending"), ("attempts", "=", 0)], limit=1):
+        if self.search_count(due + [("attempts", "=", 0)], limit=1):
             self._trigger_cron()  # more left: run again soon
 
     # ------------------------------------------------------------------ sending
 
     def _process(self, max_records=None):
         """Send pending jobs, one record (all its channels) at a time, committing after each
-        record so a crash never sends the same message twice."""
+        message so a crash never sends the same message twice."""
         groups = {}
         for job in self.filtered(lambda j: j.state == "pending"):
             groups.setdefault((job.rule_id.id, job.res_model, job.res_id, job.manual), self.browse())
@@ -91,56 +95,74 @@ class LinkpeyJob(models.Model):
             if max_records is not None and index >= max_records:
                 left = True
                 break
-            # another worker (cron / second request) may be sending the same jobs
-            self.env.cr.execute(
-                "SELECT id FROM linkpey_job WHERE id IN %s AND state = 'pending' FOR UPDATE SKIP LOCKED",
-                [tuple(jobs.ids)],
-            )
-            locked = self.browse([row[0] for row in self.env.cr.fetchall()])
-            if not locked:
-                continue
-            locked.invalidate_recordset()
             client = client or LinkPeyClient.from_env(self.env)
-            locked._send_group(client)
-            if not self.env.registry.in_test_mode():
-                self.env.cr.commit()  # pylint: disable=invalid-commit - own cursor (postcommit / cron)
+            jobs._send_group(client)
 
         if left:
             self._trigger_cron()
+
+    def _commit(self):
+        if not modules.module.current_test:
+            self.env.cr.commit()  # pylint: disable=invalid-commit - own cursor (postcommit / cron)
+
+    def _lock_pending(self):
+        """Lock the jobs that are still pending; another worker (cron / second request) may be
+        sending the others."""
+        self.flush_recordset()
+        self.env.cr.execute(
+            "SELECT id FROM linkpey_job WHERE id IN %s AND state = 'pending' ORDER BY id FOR UPDATE SKIP LOCKED",
+            [tuple(self.ids)],
+        )
+        locked = self.browse([row[0] for row in self.env.cr.fetchall()])
+        locked.invalidate_recordset()
+        return locked
+
+    def _close(self, vals):
+        """Same result for all the jobs of the record, nothing was sent."""
+        self._lock_pending().write(vals)
+        self._commit()
 
     def _send_group(self, client):
         first = self[0]
         rule = first.rule_id
         record = self.env[first.res_model].browse(first.res_id).exists() if first.res_model in self.env else None
         if not record or not rule:
-            self.write({"state": "cancelled", "error": self.env._("The record or the rule was deleted.")})
+            self._close({"state": "cancelled", "error": self.env._("The record or the rule was deleted.")})
             return
-        if not first.manual and not record.is_published:
-            self.write({"state": "cancelled", "error": self.env._("Unpublished before it was sent.")})
-            return
+        if not first.manual:
+            if not record.is_published:
+                self._close({"state": "cancelled", "error": self.env._("Unpublished before it was sent.")})
+                return
+            publish_date = message_builder.future_publish_date(record)
+            if publish_date:  # e.g. a blog post planned for tomorrow: its page is not visible yet
+                self._close({"scheduled_date": publish_date})
+                return
 
         try:
             message, media = message_builder.build(record, rule.template, rule.send_images, rule.max_images)
         except Exception as err:  # noqa: BLE001
             _logger.exception("LinkPey: could not build the message of %s", record)
-            self.write({"state": "failed", "error": self.env._("Could not build the message: %s", err)})
+            self._close({"state": "failed", "error": self.env._("Could not build the message: %s", err)})
             return
 
         for job in self:
+            job = job._lock_pending()
+            if not job:
+                continue
             vals = {"message": message, "images": len(media), "attempts": job.attempts + 1}
             if not job.channel_id.active:
                 vals.update(state="failed", error=self.env._("This channel is no longer enabled for the LinkPey API."))
-                job.write(vals)
-                continue
-            try:
-                answer = client.send_to_channel(job.channel_id.platform, job.channel_id.entity_id, message, media)
-            except LinkPeyError as err:
-                retry = err.transport and vals["attempts"] < MAX_ATTEMPTS
-                vals.update(state="pending" if retry else "failed", error=err.message)
             else:
-                vals.update(state="sent", error=False, sent_date=fields.Datetime.now(),
-                            result=str(answer.get("message") or answer.get("message_id") or "")[:250])
+                try:
+                    answer = client.send_to_channel(job.channel_id.platform, job.channel_id.entity_id, message, media)
+                except LinkPeyError as err:
+                    retry = err.transport and vals["attempts"] < MAX_ATTEMPTS
+                    vals.update(state="pending" if retry else "failed", error=err.message)
+                else:
+                    vals.update(state="sent", error=False, sent_date=fields.Datetime.now(),
+                                result=str(answer.get("message") or answer.get("message_id") or "")[:250])
             job.write(vals)
+            job._commit()
 
     def action_retry(self):
         jobs = self.filtered(lambda j: j.state in ("failed", "cancelled"))

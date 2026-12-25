@@ -42,6 +42,6 @@ the [LinkPey](https://linkpey.com) public API, as soon as it is published.
 docker compose up -d db
 docker compose run --rm odoo odoo -d linkpey_test -i linkpey_connector \
     --test-enable --test-tags /linkpey_connector --stop-after-init
-docker compose run --rm odoo odoo -d linkpey_test   # then open http://localhost:8069
+docker compose up -d                                # then open http://localhost:8069 (admin / admin)
 python3 linkpey_connector/tests/test_template.py    # template tests, no Odoo needed
 ```

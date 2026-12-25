@@ -12,12 +12,14 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_rule.py:0
 #, python-format
 msgid "%(count)s message(s) are being sent to LinkPey."
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_channel.py:0
 #, python-format
 msgid "%s channel(s) enabled for the LinkPey API."
@@ -91,6 +93,7 @@ msgid "Cancelled"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/tools/template.py:0
 msgid "Categories"
 msgstr ""
@@ -132,6 +135,7 @@ msgid "Choose a content type (e.g. Product or Blog Post), the channels and the m
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_rule.py:0
 #, python-format
 msgid "Choose at least one channel in the LinkPey rule \"%s\"."
@@ -148,11 +152,13 @@ msgid "Configuration"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/res_config_settings.py:0
 msgid "Connected, but no channel is enabled for the API. Enable channels in the LinkPey panel (Developer section)."
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/res_config_settings.py:0
 #, python-format
 msgid "Connected: %s channel(s) enabled for the LinkPey API."
@@ -174,12 +180,14 @@ msgid "Contextual action"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_job.py:0
 #, python-format
 msgid "Could not build the message: %s"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_api.py:0
 #, python-format
 msgid "Could not connect to LinkPey (%s)."
@@ -238,6 +246,7 @@ msgid "Filter"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/tools/template.py:0
 msgid "Full text"
 msgstr ""
@@ -263,6 +272,7 @@ msgid "In the LinkPey panel, <b>Developer</b> section: switch on API for your me
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/tools/template.py:0
 msgid "Internal reference (products)"
 msgstr ""
@@ -273,6 +283,7 @@ msgid "Key"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/tools/template.py:0
 msgid "Link on the website"
 msgstr ""
@@ -304,6 +315,7 @@ msgid "LinkPey channels"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_api.py:0
 msgid "LinkPey did not return JSON. Check the API address in the settings."
 msgstr ""
@@ -319,6 +331,7 @@ msgid "LinkPey publishing rule"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_api.py:0
 #, python-format
 msgid "LinkPey returned HTTP %s."
@@ -335,11 +348,13 @@ msgid "LinkPey send"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_rule.py:0
 msgid "LinkPey sends"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_api.py:0
 #, python-format
 msgid "LinkPey server error (HTTP %s)."
@@ -361,6 +376,7 @@ msgid "Max. images"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_rule.py:0
 #, python-format
 msgid "Max. images must be between 1 and %s."
@@ -400,6 +416,7 @@ msgid "Name"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/tools/template.py:0
 msgid "Name / title"
 msgstr ""
@@ -492,12 +509,14 @@ msgid "Preview"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_rule.py:0
 #, python-format
 msgid "Preview for \"%(name)s\" (%(images)s image(s)):\n\n%(message)s"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/tools/template.py:0
 msgid "Price with currency (products)"
 msgstr ""
@@ -579,6 +598,7 @@ msgid "Send log"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_rule.py:0
 #, python-format
 msgid "Send to LinkPey (%s)"
@@ -623,6 +643,7 @@ msgid "Settings"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/tools/template.py:0
 msgid "Short description"
 msgstr ""
@@ -634,11 +655,13 @@ msgid "Status"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/tools/template.py:0
 msgid "Tags"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/tools/template.py:0
 msgid "Tags as #hashtags"
 msgstr ""
@@ -649,36 +672,43 @@ msgid "Test connection"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_api.py:0
 msgid "The answer of channels/ does not look like the LinkPey API."
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_api.py:0
 msgid "The LinkPey API token is not set (Settings → LinkPey)."
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_job.py:0
 msgid "The record or the rule was deleted."
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_rule.py:0
 msgid "There is no published record of this type yet."
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_job.py:0
 msgid "This channel is no longer enabled for the LinkPey API."
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_api.py:0
 msgid "Unexpected answer from LinkPey."
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/models/linkpey_job.py:0
 msgid "Unpublished before it was sent."
 msgstr ""
@@ -689,6 +719,7 @@ msgid "Username"
 msgstr ""
 
 #. module: linkpey_connector
+#. odoo-python
 #: code:addons/linkpey_connector/tools/template.py:0
 msgid "Website / company name"
 msgstr ""
@@ -701,4 +732,31 @@ msgstr ""
 #. module: linkpey_connector
 #: model_terms:ir.ui.view,arch_db:linkpey_connector.linkpey_rule_view_form
 msgid "{name} {description} {link}"
+msgstr ""
+
+#. module: linkpey_connector
+#. odoo-python
+#: code:addons/linkpey_connector/models/linkpey_api.py:0
+msgid "LinkPey did not answer in time. The message may have been sent: check the channel before sending again."
+msgstr ""
+
+#. module: linkpey_connector
+#. odoo-python
+#: code:addons/linkpey_connector/models/linkpey_rule.py:0
+msgid "The filter of the rule is not valid: %s"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,field_description:linkpey_connector.field_linkpey_job__scheduled_date
+msgid "Not before"
+msgstr ""
+
+#. module: linkpey_connector
+#: model:ir.model.fields,help:linkpey_connector.field_linkpey_job__scheduled_date
+msgid "Publishing date of the record, when it is in the future."
+msgstr ""
+
+#. module: linkpey_connector
+#: model_terms:ir.ui.view,arch_db:linkpey_connector.res_config_settings_view_form
+msgid "What is sent: for the records that match your rules, the message text, the images and the channel ID go to linkpey.com, which posts them. Nothing is sent before you enter a token and create a rule."
 msgstr ""

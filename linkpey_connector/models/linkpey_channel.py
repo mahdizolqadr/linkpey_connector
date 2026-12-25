@@ -79,5 +79,5 @@ class LinkpeyChannel(models.Model):
             "params": {"title": "LinkPey", "message": message, "type": kind, "sticky": kind == "danger"},
         }
         if reload:
-            action["params"]["next"] = {"type": "ir.actions.client", "tag": "reload"}
+            action["params"]["next"] = {"type": "ir.actions.client", "tag": "soft_reload"}
         return action

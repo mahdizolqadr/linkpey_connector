@@ -1,6 +1,7 @@
 """Values of a record for the message template, and its images, for any website content."""
 import base64
 
+from odoo import fields
 from odoo.tools import html2plaintext
 from odoo.tools.mimetypes import guess_mimetype
 
@@ -50,8 +51,26 @@ def _names(record, field_name):
     return [r.display_name for r in record[field_name] if r.display_name]
 
 
+def _website(record):
+    website = record.website_id if "website_id" in record._fields else None
+    return website or record.env["website"].search([], limit=1)
+
+
+def in_website_language(record):
+    """Messages are built without a user (after the commit, or by the cron): use the default
+    language of the website, not English."""
+    lang = _website(record).default_lang_id.code
+    return record.with_context(lang=lang) if lang else record
+
+
+def future_publish_date(record):
+    """Publishing date of planned content (blog posts), or False when it is already visible."""
+    date = record.post_date if "post_date" in record._fields else False
+    return date if date and date > fields.Datetime.now() else False
+
+
 def absolute_url(record):
-    if "website_url" not in record._fields or not record.website_url:
+    if "website_url" not in record._fields or record.website_url in (False, "", "#"):
         return ""
     url = record.website_url
     if url.startswith(("http://", "https://")):
@@ -142,6 +161,7 @@ def collect_images(record, max_images=tpl.MAX_ALBUM_ITEMS):
 
 def build(record, template, send_images=True, max_images=tpl.MAX_ALBUM_ITEMS):
     """(message, media_files) for a record."""
+    record = in_website_language(record)
     media = collect_images(record, max_images) if send_images else []
     message = tpl.render(template, record_values(record), len(media))
     if not message.strip():

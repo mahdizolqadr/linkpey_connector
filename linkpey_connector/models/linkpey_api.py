@@ -55,6 +55,12 @@ class LinkPeyClient:
             response = self.session.request(
                 method, url, json=payload, headers=self._headers(), timeout=timeout, allow_redirects=False
             )
+        except requests.exceptions.ReadTimeout as err:
+            _logger.warning("LinkPey: %s %s timed out: %s", method, url, err)
+            # LinkPey may have accepted the message: an automatic retry could post it twice
+            raise LinkPeyError(
+                self._("LinkPey did not answer in time. The message may have been sent: check the channel before sending again."),
+                transport=method == "GET") from err
         except requests.exceptions.RequestException as err:
             _logger.warning("LinkPey: %s %s failed: %s", method, url, err)
             raise LinkPeyError(self._("Could not connect to LinkPey (%s).", err.__class__.__name__), transport=True) from err
